@@ -99,6 +99,17 @@ export function createApp(config: AppConfig): Express {
   // GET /.well-known/jwks.json
   app.get("/.well-known/jwks.json", authController.getJwks);
 
+  // Root status route (returns 200 when opening / in browser or health probes)
+  app.get("/", (_req, res) => {
+    res.status(200).json({
+      success: true,
+      service: "fillcart-website-backend",
+      status: "running",
+      health: "/health",
+      readiness: "/health/ready",
+    });
+  });
+
   // Root Liveness: GET /health
   app.use("/health", healthRouter);
 
