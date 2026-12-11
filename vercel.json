@@ -1,5 +1,6 @@
 {
-  "outputDirectory": "apps/website/frontend/dist",
+  "buildCommand": "npm --workspace=@fillcart/ui-web run build && npm --workspace=@fillcart/website run build && rm -rf dist && cp -r apps/website/frontend/dist dist",
+  "outputDirectory": "dist",
   "rewrites": [
     {
       "source": "/(.*)",
