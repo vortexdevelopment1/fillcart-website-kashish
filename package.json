@@ -1,0 +1,47 @@
+﻿{
+    "name":  "fillcart",
+    "version":  "0.0.1",
+    "private":  true,
+    "packageManager":  "npm@11.20.0",
+    "workspaces":  [
+                       "apps/backend",
+                       "apps/website/frontend",
+                       "packages/config",
+                       "packages/design-tokens",
+                       "packages/shared-types",
+                       "packages/validations",
+                       "packages/constants",
+                       "packages/utils",
+                       "packages/ui-web",
+                       "packages/api-contracts/typescript"
+                   ],
+    "scripts":  {
+                    "build":  "turbo run build",
+                    "dev":  "turbo run dev",
+                    "lint":  "turbo run lint",
+                    "lint:openapi":  "redocly lint",
+                    "test":  "turbo run test",
+                    "type-check":  "turbo run type-check",
+                    "format":  "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,yaml,yml}\" --ignore-path .prettierignore",
+                    "format:check":  "prettier --check \"**/*.{ts,tsx,js,mjs,json,md,yaml,yml}\" --ignore-path .prettierignore",
+                    "docker:db:up":  "docker-compose up -d postgres",
+                    "docker:db:down":  "docker-compose down",
+                    "docker:db:logs":  "docker-compose logs -f postgres",
+                    "docker:db:clean":  "docker-compose down -v",
+                    "db:generate":  "turbo run db:generate",
+                    "db:validate":  "npm --workspace=@fillcart/backend run db:validate",
+                    "flutter:analyze":  "node scripts/flutter-tooling.mjs analyze",
+                    "flutter:test":  "node scripts/flutter-tooling.mjs test",
+                    "flutter:format":  "node scripts/flutter-tooling.mjs format"
+                },
+    "devDependencies":  {
+                            "@eslint/js":  "^10.0.1",
+                            "@redocly/cli":  "^2.79.0",
+                            "eslint":  "^10.15.0",
+                            "prettier":  "3.5.2",
+                            "turbo":  "2.11.11",
+                            "typescript":  "5.8.2",
+                            "typescript-eslint":  "^8.72.2",
+                            "vitest":  "^5.1.0"
+                        }
+}
