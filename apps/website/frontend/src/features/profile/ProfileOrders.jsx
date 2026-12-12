@@ -340,19 +340,19 @@ export default function ProfileOrders() {
 
             return (
               <React.Fragment key={order.id || order.orderId}>
-                {/* MOBILE-ONLY SINGLE-ROW ORDER CARD (< 860px): thumbnail + product name + status/total/date + arrow */}
+                {/* UNIFIED SINGLE-ROW ORDER CARD (mobile & desktop): thumbnail + product name + status/total/date + arrow; click to open details */}
                 <button
                   type="button"
                   onClick={() => handleOpenDetails(order)}
                   style={{
                     backgroundColor: "#FFFFFF",
                     border: "1px solid #ECECE6",
-                    borderRadius: "16px",
+                    borderRadius: "18px",
                     boxShadow: "0 1px 2px rgba(16,24,40,.04)",
                   }}
-                  className="min-[860px]:hidden w-full text-left px-3.5 py-3 flex items-center justify-between gap-3 hover:bg-[#FAFBF9] transition-colors cursor-pointer"
+                  className="w-full text-left px-3.5 py-3 min-[860px]:px-5 min-[860px]:py-4 flex items-center justify-between gap-3.5 hover:bg-[#FAFBF9] hover:border-[#DCDCD3] transition-colors cursor-pointer"
                 >
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <div className="flex items-center gap-3 min-[860px]:gap-4 min-w-0 flex-1">
                     {/* Product Thumbnail */}
                     {(() => {
                       const firstItem = order.items?.[0];
@@ -360,10 +360,10 @@ export default function ProfileOrders() {
                       const firstImg = normalizeProductImageUrl(
                         firstItem?.image || firstItem?.imageSnapshot || firstItem?.primaryImageUrl || ""
                       );
-                      const imgKey = `mob-${order.id || order.orderId}-0`;
+                      const imgKey = `row-${order.id || order.orderId}-0`;
                       const hasValidImage = Boolean(firstImg) && !brokenImages[imgKey];
                       return (
-                        <div className="w-12 h-12 rounded-[12px] border border-[#ECECE6] bg-[#F7F6F1] p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
+                        <div className="w-12 h-12 min-[860px]:w-14 min-[860px]:h-14 rounded-[12px] border border-[#ECECE6] bg-[#F7F6F1] p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
                           {hasValidImage ? (
                             <img
                               src={firstImg}
@@ -384,7 +384,7 @@ export default function ProfileOrders() {
 
                     {/* Product Name + Status / Total / Date */}
                     <div className="min-w-0 flex-1">
-                      <div className="text-[14px] leading-[19px] font-extrabold text-[#101828] truncate">
+                      <div className="text-[14px] min-[860px]:text-[15.5px] leading-[19px] min-[860px]:leading-[22px] font-extrabold text-[#101828] truncate">
                         {(() => {
                           const itemsList = Array.isArray(order.items) ? order.items : [];
                           const firstName =
@@ -395,7 +395,7 @@ export default function ProfileOrders() {
                           return firstName || order.itemSummary || "Order item";
                         })()}
                       </div>
-                      <div className="text-[12px] leading-[16px] text-[#667085] font-medium mt-0.5 flex items-center gap-1.5 truncate">
+                      <div className="text-[12px] min-[860px]:text-[13px] leading-[16px] min-[860px]:leading-[18px] text-[#667085] font-medium mt-0.5 flex items-center gap-1.5 truncate">
                         <span
                           className={`font-bold ${
                             isDelivered
@@ -417,7 +417,7 @@ export default function ProfileOrders() {
                   <ArrowRight size={17} className="shrink-0 text-[#475467]" />
                 </button>
 
-                {/* DESKTOP/TABLET ORDER CARD (>= 860px): unchanged */}
+                {/* Legacy expanded article hidden (details now open on row click across mobile & desktop) */}
                 <article
                   style={{
                     backgroundColor: "#FFFFFF",
@@ -425,7 +425,7 @@ export default function ProfileOrders() {
                     borderRadius: "20px",
                     boxShadow: "0 1px 2px rgba(16,24,40,.04)",
                   }}
-                  className="hidden min-[860px]:flex flex-col gap-3 sm:gap-4 p-3.5 sm:p-5 md:px-[28px] md:py-[24px] w-full overflow-hidden"
+                  className="hidden flex-col gap-3 sm:gap-4 p-3.5 sm:p-5 md:px-[28px] md:py-[24px] w-full overflow-hidden"
                 >
                 {/* Row 1: Order #<id> + Date/Store + Status pill */}
                 <div className="flex items-start justify-between gap-2 sm:gap-4 flex-wrap">

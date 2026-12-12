@@ -202,7 +202,7 @@ export default function ProfileAddresses() {
 
   return (
     <ProfileLayout activeTab="addresses" pageName="Addresses">
-      {/* 1. Header Card (hidden on mobile <860px where Blinkit-style compact header renders below) */}
+      {/* Legacy desktop header hidden (unified header above covers both mobile & desktop) */}
       <div
         style={{
           backgroundColor: "#FFFFFF",
@@ -210,7 +210,7 @@ export default function ProfileAddresses() {
           borderRadius: "20px",
           boxShadow: "0 1px 2px rgba(16,24,40,.04)",
         }}
-        className="hidden min-[860px]:flex flex-col sm:flex-row sm:items-center justify-between gap-3 md:gap-4 p-4 sm:p-5 md:px-[28px] md:py-[24px] w-full overflow-hidden"
+        className="hidden flex-col sm:flex-row sm:items-center justify-between gap-3 md:gap-4 p-4 sm:p-5 md:px-[28px] md:py-[24px] w-full overflow-hidden"
       >
         <div className="min-w-0">
           <h1
@@ -310,22 +310,22 @@ export default function ProfileAddresses() {
         </div>
       )}
 
-      {/* MOBILE-ONLY BLINKIT-STYLE HEADER (< 860px) */}
-      <div className="min-[860px]:hidden flex flex-col items-start gap-2 pt-1 pb-1">
-        <h1 className="m-0 text-[22px] leading-[28px] font-extrabold text-[#101828]">
+      {/* UNIFIED BLINKIT-STYLE HEADER (mobile & desktop) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 pb-1">
+        <h1 className="m-0 text-[22px] min-[860px]:text-[26px] leading-[28px] min-[860px]:leading-[32px] font-extrabold text-[#101828]">
           My addresses
         </h1>
         <button
           type="button"
           onClick={handleOpenAddAddress}
-          className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#0C831F] hover:opacity-80 cursor-pointer bg-transparent border-0 p-0"
+          className="self-start sm:self-auto inline-flex items-center gap-1.5 text-[14px] font-bold text-[#0C831F] hover:opacity-80 cursor-pointer bg-transparent border-0 p-0"
         >
           <Plus size={16} strokeWidth={2.5} />
           <span>Add new address</span>
         </button>
       </div>
 
-      {/* 2a. MOBILE-ONLY BLINKIT-STYLE ADDRESS ROWS (< 860px) */}
+      {/* 2a. UNIFIED BLINKIT-STYLE ADDRESS ROWS (mobile & desktop) */}
       {!loading && displayAddresses.length > 0 && (
         <div
           style={{
@@ -334,7 +334,7 @@ export default function ProfileAddresses() {
             borderRadius: "18px",
             boxShadow: "0 1px 2px rgba(16,24,40,.04)",
           }}
-          className="min-[860px]:hidden flex flex-col divide-y divide-[#F0F0EA]"
+          className="flex flex-col divide-y divide-[#F0F0EA]"
         >
           {displayAddresses.map((addr) => {
             const labelLower = (addr.label || "home").toLowerCase();
@@ -442,9 +442,9 @@ export default function ProfileAddresses() {
         </div>
       )}
 
-      {/* 2b. DESKTOP/TABLET 2-column grid of address cards (>= 860px, unchanged) */}
+      {/* Legacy 2-column grid hidden (unified rows above cover both mobile & desktop) */}
       {!loading && displayAddresses.length > 0 && (
-        <div className="hidden min-[860px]:grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="hidden grid-cols-1 sm:grid-cols-2 gap-4">
           {displayAddresses.map((addr) => (
           <div
             key={addr.id}

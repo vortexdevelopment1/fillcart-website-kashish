@@ -377,164 +377,95 @@ export default function ProfileLayout({
           )}
         </div>
 
-        {/* DESKTOP/TABLET VIEW (>= 860px): EXACT ORIGINAL TWO-COLUMN LAYOUT (UNCHANGED) */}
+        {/* DESKTOP/TABLET VIEW (>= 860px): Single unified left card + right active page panel (Blinkit style) */}
         <div className="hidden min-[860px]:flex flex-row gap-6 items-start">
-          {/* LEFT COLUMN: THREE SEPARATE CARDS with 16px gap */}
-          <aside className="w-[288px] shrink-0 flex flex-col gap-4">
-            {/* 1. Profile card */}
-            <div
-              style={{
-                backgroundColor: "#FFFFFF",
-                border: "1px solid #ECECE6",
-                borderRadius: "20px",
-                boxShadow: "0 1px 2px rgba(16,24,40,.04)",
-                padding: "24px 20px",
-              }}
-              className="flex flex-col items-center text-center"
-            >
-              {/* Centered 72px yellow circle avatar */}
+          {/* UNIFIED LEFT SIDEBAR CARD */}
+          <aside
+            style={{
+              backgroundColor: "#FFFFFF",
+              border: "1px solid #ECECE6",
+              borderRadius: "20px",
+              boxShadow: "0 1px 2px rgba(16,24,40,.04)",
+            }}
+            className="w-[272px] shrink-0 overflow-hidden sticky top-[88px]"
+          >
+            {/* Profile Header */}
+            <div className="px-5 py-5 flex items-center gap-3.5 border-b border-[#F0F0EA]">
               {user?.profile_picture ? (
                 <img
                   src={user.profile_picture}
                   alt={displayName}
-                  className="w-[72px] h-[72px] rounded-full object-cover border border-[#ECECE6]"
+                  className="w-[46px] h-[46px] rounded-full object-cover border border-[#ECECE6] shrink-0"
                 />
               ) : (
                 <div
                   style={{
                     backgroundColor: "#F5B800",
                     color: "#101828",
-                    width: "72px",
-                    height: "72px",
-                    borderRadius: "999px",
-                    fontSize: "26px",
-                    fontWeight: 800,
                   }}
-                  className="flex items-center justify-center shrink-0"
+                  className="w-[46px] h-[46px] rounded-full flex items-center justify-center text-[17px] font-extrabold shrink-0"
                 >
                   {userInitial}
                 </div>
               )}
-
-              {/* Name: 18px, 800 */}
-              <h2
-                style={{
-                  fontSize: "18px",
-                  fontWeight: 800,
-                  color: "#101828",
-                  marginTop: "12px",
-                }}
-                className="truncate w-full m-0"
-              >
-                {displayName}
-              </h2>
-
-              {/* Email / Contact: 14px, #667085 */}
-              {showContactLine && (
-                <p
-                  style={{
-                    fontSize: "14px",
-                    color: "#667085",
-                    fontWeight: 500,
-                    marginTop: "4px",
-                  }}
-                  className="truncate w-full m-0"
-                >
-                  {displayContact}
-                </p>
-              )}
-            </div>
-
-            {/* 2. Menu card */}
-            <div
-              style={{
-                backgroundColor: "#FFFFFF",
-                border: "1px solid #ECECE6",
-                borderRadius: "20px",
-                boxShadow: "0 1px 2px rgba(16,24,40,.04)",
-                padding: "20px 16px",
-              }}
-              className="flex flex-col"
-            >
-              {/* Label: MY ACCOUNT (12px, 700, letter-spacing .08em, #667085) */}
-              <div
-                style={{
-                  fontSize: "12px",
-                  fontWeight: 700,
-                  letterSpacing: "0.08em",
-                  color: "#667085",
-                  marginBottom: "8px",
-                  paddingLeft: "8px",
-                }}
-                className="uppercase"
-              >
-                MY ACCOUNT
+              <div className="min-w-0">
+                <h2 className="m-0 text-[15px] leading-[20px] font-extrabold text-[#101828] truncate">
+                  {displayName}
+                </h2>
+                {showContactLine && (
+                  <p className="m-0 mt-0.5 text-[12.5px] leading-[17px] text-[#667085] font-medium truncate">
+                    {displayContact}
+                  </p>
+                )}
               </div>
-
-              {/* Menu items list (horizontally scrollable on mobile/tablet <860px, vertical on desktop) */}
-              <nav aria-label="Profile navigation" className="flex flex-row min-[860px]:flex-col gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-                {menuItems.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = activeTab === item.id;
-
-                  return (
-                    <Link
-                      key={item.id}
-                      to={item.path}
-                      aria-current={isActive ? "page" : undefined}
-                      style={{
-                        minHeight: "44px",
-                        borderRadius: "12px",
-                        backgroundColor: isActive ? "#FFF4CC" : "transparent",
-                        color: isActive ? "#101828" : "#475467",
-                        fontSize: "14px",
-                        fontWeight: isActive ? 700 : 600,
-                        padding: "0 14px",
-                      }}
-                      className={`flex items-center gap-2.5 sm:gap-3 transition-colors whitespace-nowrap shrink-0 min-[860px]:shrink ${
-                        isActive
-                          ? ""
-                          : "hover:bg-[#F6F6F2] hover:text-[#101828]"
-                      } focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#F5B800] focus-visible:ring-offset-2`}
-                    >
-                      <Icon
-                        size={18}
-                        strokeWidth={1.8}
-                        style={{
-                          color: isActive ? "#101828" : "#667085",
-                        }}
-                        className="shrink-0"
-                      />
-                      <span className="truncate">{item.label}</span>
-                    </Link>
-                  );
-                })}
-              </nav>
             </div>
 
-            {/* 3. Logout card */}
+            {/* Menu Items (matches mobile: Orders, Returns & Refunds, Addresses, Prescriptions, Preferences) */}
+            <nav aria-label="Profile navigation" className="py-2 flex flex-col">
+              {mobileMenuItems.map((item) => {
+                const Icon = item.icon;
+                const isActive =
+                  (item.id === "orders" && activeTab === "orders" && location.state?.initialFilter !== "Cancelled") ||
+                  (item.id === "returns" && activeTab === "orders" && location.state?.initialFilter === "Cancelled") ||
+                  (item.id === "addresses" && activeTab === "addresses") ||
+                  (item.id === "prescriptions" && activeTab === "prescriptions") ||
+                  (item.id === "preferences" && activeTab === "account");
+
+                return (
+                  <Link
+                    key={item.id}
+                    to={item.path}
+                    state={item.state || {}}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex items-center gap-3 px-5 py-3 text-[14px] transition-colors border-b border-[#F4F4EE] last:border-b-0 ${
+                      isActive
+                        ? "bg-[#FFF4CC]/70 text-[#101828] font-bold"
+                        : "text-[#475467] font-medium hover:bg-[#F6F6F2] hover:text-[#101828]"
+                    } focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#F5B800] focus-visible:ring-inset`}
+                  >
+                    <Icon
+                      size={18}
+                      strokeWidth={1.85}
+                      className={`shrink-0 ${isActive ? "text-[#101828]" : "text-[#667085]"}`}
+                    />
+                    <span className="truncate">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Logout Row */}
             <button
               type="button"
               onClick={() => setShowLogoutConfirm(true)}
-              style={{
-                backgroundColor: "#FFFFFF",
-                border: "1px solid #ECECE6",
-                borderRadius: "20px",
-                boxShadow: "0 1px 2px rgba(16,24,40,.04)",
-                minHeight: "52px",
-                padding: "0 20px",
-                color: "#B42318",
-                fontSize: "15px",
-                fontWeight: 700,
-              }}
-              className="w-full flex items-center gap-3 hover:bg-rose-50/40 transition-colors cursor-pointer text-left focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#B42318] focus-visible:ring-offset-2"
+              className="w-full flex items-center gap-3 px-5 py-3.5 text-[14px] font-bold text-[#B42318] border-t border-[#F0F0EA] hover:bg-rose-50/40 transition-colors cursor-pointer text-left focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#B42318] focus-visible:ring-inset"
             >
-              <LogOut size={20} strokeWidth={1.8} className="shrink-0 text-[#B42318]" />
+              <LogOut size={18} strokeWidth={1.9} className="shrink-0 text-[#B42318]" />
               <span>Logout</span>
             </button>
           </aside>
 
-          {/* RIGHT COLUMN: 1fr */}
+          {/* RIGHT COLUMN: Active Page Panel */}
           <section className="flex-1 min-w-0 w-full flex flex-col gap-4">
             {children}
           </section>
