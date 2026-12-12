@@ -336,47 +336,42 @@ export default function ProfileOrders() {
                   border: "1px solid #ECECE6",
                   borderRadius: "20px",
                   boxShadow: "0 1px 2px rgba(16,24,40,.04)",
-                  padding: "24px 28px",
                 }}
-                className="flex flex-col gap-4"
+                className="flex flex-col gap-3 sm:gap-4 p-3.5 sm:p-5 md:px-[28px] md:py-[24px] w-full overflow-hidden"
               >
                 {/* Row 1: Order #<id> + Date/Store + Status pill */}
-                <div className="flex items-start justify-between gap-4">
-                  <div>
+                <div className="flex items-start justify-between gap-2 sm:gap-4 flex-wrap">
+                  <div className="min-w-0">
                     <h2
                       style={{
-                        fontSize: "16px",
                         fontWeight: 800,
                         color: "#101828",
                       }}
-                      className="m-0 leading-tight"
+                      className="m-0 text-[13px] leading-[18px] sm:text-[15px] md:text-[16px] md:leading-tight whitespace-nowrap"
                     >
                       Order #{order.orderNumber || order.orderId || order.id}
                     </h2>
                     <p
                       style={{
-                        fontSize: "13px",
                         color: "#667085",
-                        marginTop: "3px",
+                        marginTop: "2px",
                       }}
-                      className="m-0"
+                      className="m-0 text-[11px] leading-[15px] sm:text-[12px] md:text-[13px]"
                     >
                       {formattedDate}
                       {order.vendorName ? ` · ${order.vendorName}` : ""}
                     </p>
                   </div>
 
-                  {/* Status Pill (rounded-full, 12-13px, 700) */}
+                  {/* Status Pill (rounded-full, responsive sizing) */}
                   <span
                     style={{
-                      fontSize: "12px",
                       fontWeight: 700,
                       borderRadius: "999px",
-                      padding: "3px 12px",
                       backgroundColor: statusInfo.bg,
                       color: statusInfo.color,
                     }}
-                    className="inline-flex items-center gap-1.5 shrink-0"
+                    className="inline-flex items-center gap-1 sm:gap-1.5 shrink-0 text-[10px] sm:text-[11px] md:text-[12px] px-2 py-0.5 md:px-3 md:py-[3px]"
                   >
                     {isOngoing && (
                       <span className="w-1.5 h-1.5 rounded-full bg-[#7A5A00] animate-pulse" />
@@ -387,22 +382,22 @@ export default function ProfileOrders() {
 
                 {/* Ongoing Orders: 4-step progress line (Placed, Packed, On the way, Delivered) */}
                 {isOngoing && (
-                  <div className="w-full my-1 py-2">
-                    <div className="flex items-center justify-between relative px-3 sm:px-6">
-                      {/* Background track */}
-                      <div className="absolute top-[14px] left-[32px] sm:left-[48px] right-[32px] sm:right-[48px] h-[3px] bg-[#E4E4DC] -z-0" />
+                  <div className="w-full my-0.5 py-1 sm:my-1 sm:py-2">
+                    <div className="flex items-start justify-between relative">
+                      {/* Background track aligned strictly to circle centers */}
+                      <div className="absolute top-[10px] sm:top-[14px] left-[12.5%] right-[12.5%] h-[2px] sm:h-[3px] bg-[#E4E4DC] -z-0" />
                       {/* Progress track */}
                       <div
-                        className="absolute top-[14px] left-[32px] sm:left-[48px] h-[3px] bg-[#F5B800] transition-all duration-300 -z-0"
+                        className="absolute top-[10px] sm:top-[14px] left-[12.5%] h-[2px] sm:h-[3px] bg-[#F5B800] transition-all duration-300 -z-0"
                         style={{
                           width:
                             progressStep === 0
                               ? "0%"
                               : progressStep === 1
-                              ? "33%"
+                              ? "25%"
                               : progressStep === 2
-                              ? "66%"
-                              : "100%",
+                              ? "50%"
+                              : "75%",
                         }}
                       />
 
@@ -418,7 +413,7 @@ export default function ProfileOrders() {
                         return (
                           <div
                             key={st.label}
-                            className="flex flex-col items-center relative z-10"
+                            className="flex-1 min-w-0 flex flex-col items-center relative z-10 px-0.5"
                           >
                             <div
                               style={{
@@ -426,19 +421,18 @@ export default function ProfileOrders() {
                                   isCompleted || isCurrent ? "#F5B800" : "#E4E4DC",
                                 color: "#101828",
                               }}
-                              className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-extrabold transition-all ${
-                                isCurrent ? "ring-4 ring-[#FFF4CC]" : ""
+                              className={`w-5 h-5 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-[9px] sm:text-[11px] font-extrabold transition-all shrink-0 ${
+                                isCurrent ? "ring-2 sm:ring-4 ring-[#FFF4CC]" : ""
                               }`}
                             >
                               {isCompleted ? "✓" : st.index + 1}
                             </div>
                             <span
                               style={{
-                                fontSize: "12px",
                                 fontWeight: 600,
                                 color: isCurrent || isCompleted ? "#101828" : "#667085",
-                                marginTop: "6px",
                               }}
+                              className="mt-1 sm:mt-1.5 text-[9px] leading-[11px] sm:text-[11px] md:text-[12px] text-center break-words"
                             >
                               {st.label}
                             </span>
@@ -449,10 +443,10 @@ export default function ProfileOrders() {
                   </div>
                 )}
 
-                {/* Row 2: Item tiles (56px rounded squares with image/initials) + item names text */}
-                <div className="flex items-center gap-3.5 flex-wrap sm:flex-nowrap">
+                {/* Row 2: Item tiles + item names text (side-by-side even on narrow mobile) */}
+                <div className="flex items-center gap-2.5 sm:gap-3.5 flex-nowrap w-full min-w-0">
                   {order.items && order.items.length > 0 ? (
-                    <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 shrink-0">
+                    <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5 shrink-0 max-w-[46%] sm:max-w-none">
                       {order.items.slice(0, 4).map((item, idx) => {
                         const itemName = item.name || item.nameSnapshot || "Item";
                         const itemImage = normalizeProductImageUrl(
@@ -465,13 +459,10 @@ export default function ProfileOrders() {
                           <div
                             key={item.id || idx}
                             style={{
-                              width: "56px",
-                              height: "56px",
-                              borderRadius: "12px",
                               border: "1px solid #ECECE6",
                               backgroundColor: "#F4F5F8",
                             }}
-                            className="relative overflow-hidden flex items-center justify-center shrink-0"
+                            className="w-11 h-11 sm:w-14 sm:h-14 rounded-[10px] sm:rounded-[12px] relative overflow-hidden flex items-center justify-center shrink-0"
                             title={`${itemName} (x${item.quantity || 1})`}
                           >
                             {hasValidImage ? (
@@ -484,7 +475,7 @@ export default function ProfileOrders() {
                                 }
                               />
                             ) : (
-                              <span className="text-xs font-bold text-[#667085]">
+                              <span className="text-[10px] sm:text-xs font-bold text-[#667085]">
                                 {itemName.slice(0, 2).toUpperCase() || "FC"}
                               </span>
                             )}
@@ -493,12 +484,11 @@ export default function ProfileOrders() {
                                 style={{
                                   backgroundColor: "#101828",
                                   color: "#FFFFFF",
-                                  fontSize: "10px",
                                   fontWeight: 700,
                                   borderRadius: "999px",
-                                  padding: "1px 5px",
+                                  padding: "1px 4px",
                                 }}
-                                className="absolute bottom-1 right-1 leading-tight"
+                                className="absolute bottom-0.5 right-0.5 sm:bottom-1 sm:right-1 text-[9px] sm:text-[10px] leading-tight"
                               >
                                 x{item.quantity}
                               </span>
@@ -509,16 +499,12 @@ export default function ProfileOrders() {
                       {order.items.length > 4 && (
                         <div
                           style={{
-                            width: "56px",
-                            height: "56px",
-                            borderRadius: "12px",
                             border: "1px solid #ECECE6",
                             backgroundColor: "#F2F2EC",
                             color: "#475467",
-                            fontSize: "12px",
                             fontWeight: 700,
                           }}
-                          className="flex items-center justify-center shrink-0"
+                          className="w-11 h-11 sm:w-14 sm:h-14 rounded-[10px] sm:rounded-[12px] text-[10px] sm:text-[12px] flex items-center justify-center shrink-0"
                         >
                           +{order.items.length - 4}
                         </div>
@@ -527,28 +513,23 @@ export default function ProfileOrders() {
                   ) : (
                     <div
                       style={{
-                        width: "56px",
-                        height: "56px",
-                        borderRadius: "12px",
                         border: "1px solid #ECECE6",
                         backgroundColor: "#F4F5F8",
                       }}
-                      className="flex items-center justify-center shrink-0 text-xs font-bold text-[#667085]"
+                      className="w-11 h-11 sm:w-14 sm:h-14 rounded-[10px] sm:rounded-[12px] flex items-center justify-center shrink-0 text-[10px] sm:text-xs font-bold text-[#667085]"
                     >
                       FC
                     </div>
                   )}
 
                   {/* Item names summary */}
-                  <div className="flex-1 min-w-[180px]">
+                  <div className="flex-1 min-w-0">
                     <p
                       style={{
-                        fontSize: "14px",
                         fontWeight: 600,
                         color: "#101828",
-                        lineHeight: "20px",
                       }}
-                      className="m-0 line-clamp-2"
+                      className="m-0 line-clamp-2 text-[12.5px] leading-[17px] sm:text-[14px] sm:leading-[20px]"
                     >
                       {(() => {
                         const itemsList = Array.isArray(order.items) ? order.items : [];
@@ -563,11 +544,10 @@ export default function ProfileOrders() {
                     </p>
                     <p
                       style={{
-                        fontSize: "12px",
                         color: "#667085",
-                        marginTop: "3px",
+                        marginTop: "2px",
                       }}
-                      className="m-0"
+                      className="m-0 text-[11px] sm:text-[12px]"
                     >
                       {order.items?.length || 0}{" "}
                       {(order.items?.length || 0) === 1 ? "item" : "items"}
@@ -579,34 +559,32 @@ export default function ProfileOrders() {
                 <div
                   style={{
                     borderTop: "1px solid #ECECE6",
-                    paddingTop: "16px",
-                    marginTop: "4px",
                   }}
-                  className="flex items-center justify-between flex-wrap gap-3"
+                  className="pt-3 sm:pt-4 mt-0.5 sm:mt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3"
                 >
                   {/* Left: Total or refund note */}
                   <div>
                     {isCancelled ? (
                       <span
                         style={{
-                          fontSize: "13px",
                           fontWeight: 600,
                           color: "#667085",
                         }}
+                        className="text-[11px] sm:text-[13px]"
                       >
                         Refund processed to original payment method
                       </span>
                     ) : (
                       <div className="flex items-baseline gap-1.5">
-                        <span style={{ fontSize: "13px", color: "#667085", fontWeight: 500 }}>
+                        <span className="text-[11.5px] sm:text-[13px] text-[#667085] font-medium">
                           Total
                         </span>
                         <span
                           style={{
-                            fontSize: "16px",
                             fontWeight: 800,
                             color: "#101828",
                           }}
+                          className="text-[14px] sm:text-[16px]"
                         >
                           ₹{order.total}
                         </span>
@@ -614,24 +592,21 @@ export default function ProfileOrders() {
                     )}
                   </div>
 
-                  {/* Right buttons: View details + Track order / Reorder + Cancel for pending */}
-                  <div className="flex items-center gap-2.5 flex-wrap">
+                  {/* Right buttons: compact side-by-side pills on mobile, standard on desktop */}
+                  <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap w-full sm:w-auto">
                     {isPaymentPending && (
                       <button
                         type="button"
                         onClick={() => handleCancelOrder(order, "Cancelled by customer before payment")}
                         disabled={isCancellingId === (order.id || order.orderId)}
                         style={{
-                          height: "44px",
                           borderRadius: "999px",
                           border: "1px solid #FECDCA",
                           backgroundColor: "#FFFFFF",
                           color: "#B42318",
-                          fontSize: "13px",
                           fontWeight: 600,
-                          padding: "0 16px",
                         }}
-                        className="hover:bg-rose-50 transition-colors cursor-pointer disabled:opacity-50"
+                        className="h-[34px] sm:h-[40px] md:h-[44px] px-3 sm:px-4 text-[11.5px] sm:text-[13px] flex-1 sm:flex-initial whitespace-nowrap hover:bg-rose-50 transition-colors cursor-pointer disabled:opacity-50"
                       >
                         {isCancellingId === (order.id || order.orderId) ? "Cancelling..." : "Cancel"}
                       </button>
@@ -641,16 +616,13 @@ export default function ProfileOrders() {
                       type="button"
                       onClick={() => handleOpenDetails(order)}
                       style={{
-                        height: "44px",
                         borderRadius: "999px",
                         border: "1px solid #D0D5DD",
                         backgroundColor: "#FFFFFF",
                         color: "#101828",
-                        fontSize: "14px",
                         fontWeight: 600,
-                        padding: "0 20px",
                       }}
-                      className="hover:bg-slate-50 transition-colors cursor-pointer"
+                      className="h-[34px] sm:h-[40px] md:h-[44px] px-2.5 sm:px-4 md:px-5 text-[11.5px] sm:text-[13px] md:text-[14px] flex-1 sm:flex-initial whitespace-nowrap hover:bg-slate-50 transition-colors cursor-pointer"
                     >
                       View details
                     </button>
@@ -660,15 +632,12 @@ export default function ProfileOrders() {
                         type="button"
                         onClick={() => handleOpenDetails(order)}
                         style={{
-                          height: "44px",
                           borderRadius: "999px",
                           backgroundColor: "#F5B800",
                           color: "#101828",
-                          fontSize: "14px",
                           fontWeight: 700,
-                          padding: "0 20px",
                         }}
-                        className="hover:brightness-105 transition-all shadow-xs cursor-pointer"
+                        className="h-[34px] sm:h-[40px] md:h-[44px] px-2.5 sm:px-4 md:px-5 text-[11.5px] sm:text-[13px] md:text-[14px] flex-1 sm:flex-initial whitespace-nowrap hover:brightness-105 transition-all shadow-xs cursor-pointer"
                       >
                         Track order
                       </button>
@@ -678,18 +647,15 @@ export default function ProfileOrders() {
                         onClick={() => handleReorder(order)}
                         disabled={isReorderingId === (order.id || order.orderId)}
                         style={{
-                          height: "44px",
                           borderRadius: "999px",
                           backgroundColor: "#F5B800",
                           color: "#101828",
-                          fontSize: "14px",
                           fontWeight: 700,
-                          padding: "0 20px",
                         }}
-                        className="hover:brightness-105 transition-all shadow-xs cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50"
+                        className="h-[34px] sm:h-[40px] md:h-[44px] px-2.5 sm:px-4 md:px-5 text-[11.5px] sm:text-[13px] md:text-[14px] flex-1 sm:flex-initial whitespace-nowrap hover:brightness-105 transition-all shadow-xs cursor-pointer inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
                       >
                         {isReorderingId === (order.id || order.orderId) ? (
-                          <Loader2 size={14} className="animate-spin" />
+                          <Loader2 size={13} className="animate-spin" />
                         ) : null}
                         <span>Reorder</span>
                       </button>
