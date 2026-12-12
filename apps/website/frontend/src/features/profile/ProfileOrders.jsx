@@ -164,15 +164,15 @@ export default function ProfileOrders() {
           </p>
         </div>
 
-        {/* Pill switch tabs: wraps cleanly inside card on mobile, pill row on desktop */}
+        {/* Pill switch tabs: single horizontal line on mobile and desktop */}
         <div
           role="tablist"
           aria-label="Order status filter"
           style={{
             backgroundColor: "#F2F2EC",
-            padding: "4px",
+            padding: "3px",
           }}
-          className="grid grid-cols-2 sm:inline-flex items-center gap-1 w-full sm:w-auto max-w-full rounded-[14px] sm:rounded-full self-start md:self-auto"
+          className="flex flex-nowrap items-center justify-between gap-0.5 sm:gap-1 w-full sm:w-auto max-w-full rounded-full self-start md:self-auto"
         >
           {["All", "Ongoing", "Delivered", "Cancelled"].map((tabLabel) => {
             const isSelected = orderFilter === tabLabel;
@@ -189,7 +189,7 @@ export default function ProfileOrders() {
                   borderRadius: "999px",
                   fontWeight: isSelected ? 700 : 600,
                 }}
-                className={`transition-colors cursor-pointer whitespace-nowrap px-2.5 py-1.5 md:px-4 md:py-1.5 text-[12px] md:text-[13px] text-center ${
+                className={`flex-1 sm:flex-initial transition-colors cursor-pointer whitespace-nowrap px-1.5 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[9.5px] min-[375px]:text-[10.5px] sm:text-[12px] md:text-[13px] text-center ${
                   isSelected ? "shadow-xs" : "hover:text-[#101828]"
                 } focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#F5B800]`}
               >
