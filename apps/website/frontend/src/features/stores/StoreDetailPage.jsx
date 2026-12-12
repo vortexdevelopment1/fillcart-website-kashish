@@ -403,10 +403,19 @@ function OpenNowPill({ isOpen = true }) {
 /** STORE HERO (1216 x 331 at 1440px desktop) */
 function StoreHero({ store }) {
   const [logoError, setLogoError] = useState(false);
+  const [coverThumbError, setCoverThumbError] = useState(false);
 
   useEffect(() => {
     setLogoError(false);
-  }, [store?.logo, store?.slug]);
+    setCoverThumbError(false);
+  }, [store?.logo, store?.cover, store?.slug]);
+
+  const avatarSrc =
+    store.logo && !logoError
+      ? store.logo
+      : store.cover && !coverThumbError
+      ? store.cover
+      : null;
 
   // Delivery string clean up: replace hyphens with en-dash
   const rawDelivery = store.deliveryTime || "15–20 min";
@@ -454,14 +463,20 @@ function StoreHero({ store }) {
         className="relative w-full lg:w-[672px] min-h-[331px] p-[24px] sm:p-[28px] lg:p-[40px] flex flex-col justify-between z-10"
       >
         {/* TOP GROUP: Logo + Text Column */}
-        <div className="flex flex-row gap-[16px] sm:gap-[24px] lg:gap-[28px] items-start w-full">
-          {/* Logo (112x112, radius 20px, object-cover; under 768px: 64-80px) */}
-          <div className="w-[64px] h-[64px] sm:w-[80px] sm:h-[80px] lg:w-[112px] lg:h-[112px] rounded-[16px] lg:rounded-[20px] overflow-hidden shrink-0 bg-[#FFF4DA] flex items-center justify-center select-none shadow-sm">
-            {store.logo && !logoError ? (
+        <div className="flex flex-row gap-[16px] sm:gap-[20px] lg:gap-[28px] items-center lg:items-start w-full">
+          {/* Logo (uses store cover/mart image when logo is absent; 68px on mobile, 80px sm, 112px desktop) */}
+          <div className="w-[68px] h-[68px] sm:w-[80px] sm:h-[80px] lg:w-[112px] lg:h-[112px] rounded-[16px] lg:rounded-[20px] overflow-hidden shrink-0 bg-[#FFF4DA] flex items-center justify-center select-none shadow-sm">
+            {avatarSrc ? (
               <img
-                src={safeEncodeURI(store.logo)}
+                src={safeEncodeURI(avatarSrc)}
                 alt={storeName}
-                onError={() => setLogoError(true)}
+                onError={() => {
+                  if (store.logo && !logoError) {
+                    setLogoError(true);
+                  } else {
+                    setCoverThumbError(true);
+                  }
+                }}
                 className="w-full h-full object-cover object-center block"
               />
             ) : (
@@ -485,18 +500,14 @@ function StoreHero({ store }) {
               style={{
                 width: "fit-content",
                 maxWidth: "100%",
-                minHeight: "23px",
                 fontFamily: "'Inter', sans-serif",
                 fontWeight: 600,
-                fontSize: "14.5px",
-                lineHeight: "22.48px",
-                letterSpacing: "1.6px",
                 textTransform: "uppercase",
                 color: "#D3DCD6",
                 overflow: "visible",
                 boxSizing: "border-box",
               }}
-              className="whitespace-normal md:whitespace-nowrap"
+              className="text-[11px] leading-[16px] tracking-[1.2px] lg:text-[14.5px] lg:leading-[22.48px] lg:tracking-[1.6px] lg:min-h-[23px] whitespace-normal md:whitespace-nowrap"
             >
               {store.eyebrow || "YOUR EVERYDAY GROCERY"}
             </div>
@@ -504,13 +515,11 @@ function StoreHero({ store }) {
             {/* b) NAME + VERIFIED ROW (flex, align-items center, gap to pill; top 71px, min-height 54.6px) */}
             <div
               style={{
-                marginTop: "8.5px",
-                minHeight: "54.6px",
                 display: "flex",
                 alignItems: "center",
                 gap: nameStyle.pillGap,
               }}
-              className="flex-wrap md:flex-nowrap"
+              className="mt-1 lg:mt-[8.5px] lg:min-h-[54.6px] flex-wrap md:flex-nowrap"
             >
               <h1
                 style={{
@@ -528,7 +537,7 @@ function StoreHero({ store }) {
                   "--hero-name-size": nameStyle.fontSize,
                   "--hero-name-lh": nameStyle.lineHeight,
                 }}
-                className="text-[34px] leading-[40px] md:[font-size:var(--hero-name-size)] md:[line-height:var(--hero-name-lh)]"
+                className="text-[30px] leading-[34px] sm:text-[34px] sm:leading-[40px] md:[font-size:var(--hero-name-size)] md:[line-height:var(--hero-name-lh)]"
               >
                 {storeName}
               </h1>
@@ -541,15 +550,13 @@ function StoreHero({ store }) {
               )}
             </div>
 
-            {/* c) PILLS ROW (Open Now + Rating text; starts 20px below name row; min-height 30px) */}
+            {/* c) DESKTOP PILLS ROW (Open Now + Rating text; starts 20px below name row) */}
             <div
               style={{
                 marginTop: "20px",
                 minHeight: "30px",
-                display: "flex",
-                alignItems: "center",
               }}
-              className="flex-wrap md:flex-nowrap gap-x-4 gap-y-2"
+              className="hidden lg:flex items-center flex-nowrap gap-x-4"
             >
               {/* Open Now Pill */}
               <OpenNowPill isOpen={store.isOpen !== false} />
@@ -570,7 +577,7 @@ function StoreHero({ store }) {
               </div>
             </div>
 
-            {/* d) Tags Line (14px below pills row) */}
+            {/* d) DESKTOP Tags Line (14px below pills row) */}
             <div
               style={{
                 marginTop: "14px",
@@ -581,10 +588,39 @@ function StoreHero({ store }) {
                 color: "#FFFFFF",
                 whiteSpace: "normal",
               }}
-              className="text-[14px] sm:text-[16px]"
+              className="hidden lg:block"
             >
               {store.tags}
             </div>
+          </div>
+        </div>
+
+        {/* MOBILE/TABLET META BLOCK (flush-left, full width below logo+title header) */}
+        <div className="lg:hidden w-full mt-5 flex flex-col items-start">
+          <div className="flex items-center flex-wrap gap-x-3.5 gap-y-2">
+            <OpenNowPill isOpen={store.isOpen !== false} />
+            <div
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontWeight: 400,
+                color: "#FFFFFF",
+                whiteSpace: "nowrap",
+              }}
+              className="flex items-center text-[14px] sm:text-[15px] leading-[22px]"
+            >
+              {`★ ${store.rating || "4.9"} (${formatRatingReviews(store.ratingCount || "1.2K")})`}
+            </div>
+          </div>
+
+          <div
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontWeight: 400,
+              color: "#E5E7EB",
+            }}
+            className="mt-3 text-[13.5px] sm:text-[15px] leading-[20px]"
+          >
+            {store.tags}
           </div>
         </div>
 
