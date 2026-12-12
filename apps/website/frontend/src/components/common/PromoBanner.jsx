@@ -90,7 +90,7 @@ export default function PromoBanner({
         /* Mobile Layout (< 768px): matched to Figma proportions with balanced top/bottom padding & full-height image */
         <div className="relative w-full h-full px-4 py-3 min-[375px]:px-5 min-[375px]:py-3.5 sm:px-7 sm:py-5 flex flex-col justify-center items-start overflow-hidden">
           {/* Text Group */}
-          <div className="relative z-10 flex flex-col items-start max-w-[56%] sm:max-w-[52%]">
+          <div className="relative z-10 flex flex-col items-start max-w-[54%] sm:max-w-[52%]">
             {/* Title */}
             <h2
               style={{
@@ -99,13 +99,13 @@ export default function PromoBanner({
                 fontWeight: TITLE_FONT_WEIGHT,
                 color: "#111827",
               }}
-              className="text-[13px] min-[375px]:text-[15px] min-[430px]:text-[16px] sm:text-[22px] leading-[1.18] tracking-[-0.3px]"
+              className="text-[12px] min-[375px]:text-[13.5px] min-[430px]:text-[15px] sm:text-[21px] leading-[1.18] tracking-[-0.3px]"
             >
               <span className="block whitespace-nowrap">Groceries for</span>
               <span className="block whitespace-nowrap">Your Daily Needs</span>
             </h2>
 
-            {/* Subtitle */}
+            {/* Subtitle (exact Figma 2-line break, scaled down with no ellipsis) */}
             <p
               style={{
                 margin: 0,
@@ -113,9 +113,10 @@ export default function PromoBanner({
                 fontWeight: 600,
                 color: "#374151",
               }}
-              className="mt-1 sm:mt-2 text-[8.5px] min-[375px]:text-[9.5px] min-[430px]:text-[10.5px] sm:text-[13px] leading-[1.3] line-clamp-2 max-w-[190px] sm:max-w-[260px]"
+              className="mt-1 sm:mt-2 text-[7px] min-[375px]:text-[7.6px] min-[430px]:text-[8.6px] sm:text-[11.5px] leading-[1.3]"
             >
-              Fresh fruits &amp; vegetables, dairy, snacks, staples and more — all at great prices.
+              <span className="block whitespace-nowrap">Fresh fruits &amp; vegetables, dairy, snacks,</span>
+              <span className="block whitespace-nowrap">staples and more — all at great prices.</span>
             </p>
 
             {/* Shop Now Button */}
@@ -127,7 +128,7 @@ export default function PromoBanner({
                 fontFamily: "'Inter', sans-serif",
                 boxShadow: "0px 1px 2px 0px rgba(0, 0, 0, 0.05)",
               }}
-              className="mt-2 sm:mt-4 h-[26px] min-[375px]:h-[28px] sm:h-[40px] px-3.5 min-[375px]:px-4 sm:px-6 rounded-full bg-[#FBBF24] hover:bg-[#F5B800] text-[#0F172A] font-extrabold text-[9.5px] min-[375px]:text-[10.5px] sm:text-[14px] inline-flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]"
+              className="mt-2 sm:mt-4 h-[24px] min-[375px]:h-[26px] sm:h-[38px] px-3.5 min-[375px]:px-4 sm:px-6 rounded-full bg-[#FBBF24] hover:bg-[#F5B800] text-[#0F172A] font-extrabold text-[9px] min-[375px]:text-[10px] sm:text-[13.5px] inline-flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]"
             >
               <span>{ctaLabel}</span>
               <ArrowRight className="w-2.5 h-2.5 min-[375px]:w-3 min-[375px]:h-3 sm:w-4 sm:h-4 text-[#0F172A] shrink-0" strokeWidth={2.75} />
