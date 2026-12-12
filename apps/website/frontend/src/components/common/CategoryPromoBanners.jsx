@@ -90,7 +90,7 @@ export default function CategoryPromoBanners({ className = "" }) {
           src={dailyImg}
           alt=""
           aria-hidden="true"
-          className="absolute right-0 top-0 bottom-0 h-full w-auto max-w-[240px] object-contain object-right pointer-events-none select-none z-[1]"
+          className="absolute right-0 bottom-0 sm:top-0 h-[86%] sm:h-full w-auto max-w-[47%] sm:max-w-[240px] object-contain object-right-bottom sm:object-right pointer-events-none select-none z-[1]"
         />
 
         {/* Content Overlay */}
@@ -100,10 +100,9 @@ export default function CategoryPromoBanners({ className = "" }) {
             style={{
               fontFamily: "'Inter', sans-serif",
               fontWeight: 700,
-              maxWidth: "215px",
               margin: 0,
             }}
-            className="text-[20px] leading-[28px] sm:text-[24px] sm:leading-[32px] tracking-normal"
+            className="max-w-[54%] sm:max-w-[215px] text-[17px] leading-[23px] min-[400px]:text-[19px] min-[400px]:leading-[26px] sm:text-[24px] sm:leading-[32px] tracking-normal"
           >
             <span style={{ color: "#000000" }} className="block">Daily Essentials</span>
             <span style={{ color: "#00A22E" }} className="block">at the Best Prices</span>
@@ -144,6 +143,7 @@ export default function CategoryPromoBanners({ className = "" }) {
       <div
         style={{
           borderRadius: "32px",
+          background: "linear-gradient(90deg, #FDEEE3 0%, #FEF2EA 40%, #FDEFDE 100%)",
           border: "none",
           boxShadow: "none",
         }}
@@ -154,30 +154,19 @@ export default function CategoryPromoBanners({ className = "" }) {
           src={dealsImg}
           alt=""
           aria-hidden="true"
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "center",
-            zIndex: 0,
-            pointerEvents: "none",
-            display: "block",
-          }}
+          className="absolute right-0 top-0 bottom-0 h-full w-auto min-w-[60%] max-w-[100%] sm:w-full object-contain sm:object-cover object-right pointer-events-none block z-0"
         />
 
         {/* Content Overlay */}
-        <div className="relative z-10 w-full h-full box-border pl-[12px] pt-[16px]">
+        <div className="relative z-10 w-full h-full box-border pl-[16px] sm:pl-[12px] pt-[16px]">
           {/* Title */}
           <h2
             style={{
               fontFamily: "'Inter', sans-serif",
               fontWeight: 700,
-              maxWidth: "230px",
               margin: 0,
             }}
-            className="text-[20px] leading-[28px] sm:text-[24px] sm:leading-[32px] tracking-normal"
+            className="max-w-[54%] sm:max-w-[230px] text-[17px] leading-[23px] min-[400px]:text-[19px] min-[400px]:leading-[26px] sm:text-[24px] sm:leading-[32px] tracking-normal"
           >
             <span style={{ color: "#000000" }} className="block">Deals of the Day</span>
             <span style={{ color: "#A20D00" }} className="block">Up to 20% OFF</span>

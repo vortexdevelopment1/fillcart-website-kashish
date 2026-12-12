@@ -454,9 +454,9 @@ function StoreHero({ store }) {
         className="relative w-full lg:w-[672px] min-h-[331px] p-[24px] sm:p-[28px] lg:p-[40px] flex flex-col justify-between z-10"
       >
         {/* TOP GROUP: Logo + Text Column */}
-        <div className="flex flex-row gap-[20px] sm:gap-[24px] lg:gap-[28px] items-start w-full">
-          {/* Logo (112x112, radius 20px, object-cover; under 768px: 80x80 radius 16px) */}
-          <div className="w-[80px] h-[80px] lg:w-[112px] lg:h-[112px] rounded-[16px] lg:rounded-[20px] overflow-hidden shrink-0 bg-[#FFF4DA] flex items-center justify-center select-none shadow-sm">
+        <div className="flex flex-row gap-[16px] sm:gap-[24px] lg:gap-[28px] items-start w-full">
+          {/* Logo (112x112, radius 20px, object-cover; under 768px: 64-80px) */}
+          <div className="w-[64px] h-[64px] sm:w-[80px] sm:h-[80px] lg:w-[112px] lg:h-[112px] rounded-[16px] lg:rounded-[20px] overflow-hidden shrink-0 bg-[#FFF4DA] flex items-center justify-center select-none shadow-sm">
             {store.logo && !logoError ? (
               <img
                 src={safeEncodeURI(store.logo)}
@@ -541,15 +541,15 @@ function StoreHero({ store }) {
               )}
             </div>
 
-            {/* c) PILLS ROW (Open Now + Rating text; starts 20px below name row; height 30px) */}
+            {/* c) PILLS ROW (Open Now + Rating text; starts 20px below name row; min-height 30px) */}
             <div
               style={{
                 marginTop: "20px",
-                height: "30px",
+                minHeight: "30px",
                 display: "flex",
                 alignItems: "center",
               }}
-              className="flex-wrap md:flex-nowrap"
+              className="flex-wrap md:flex-nowrap gap-x-4 gap-y-2"
             >
               {/* Open Now Pill */}
               <OpenNowPill isOpen={store.isOpen !== false} />
@@ -563,7 +563,6 @@ function StoreHero({ store }) {
                   lineHeight: "24px",
                   color: "#FFFFFF",
                   whiteSpace: "nowrap",
-                  marginLeft: "16px",
                 }}
                 className="flex items-center"
               >
@@ -696,7 +695,7 @@ function FeatureStrip({ store }) {
         borderRadius: "18px",
         fontFamily: "'Inter', sans-serif",
       }}
-      className="w-full max-w-[1216px] mx-auto min-h-[66px] flex flex-wrap lg:flex-nowrap items-center select-none overflow-hidden"
+      className="w-full max-w-[1216px] mx-auto min-h-[66px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-center py-2 lg:py-0 select-none overflow-hidden"
     >
       {items.map((item, idx) => (
         <div
@@ -704,7 +703,7 @@ function FeatureStrip({ store }) {
           style={{
             borderColor: "#CCCAC5",
           }}
-          className={`flex-1 min-w-[240px] lg:min-w-0 h-[66px] px-4 flex items-center justify-center gap-3 lg:gap-4 ${
+          className={`min-w-0 h-[60px] lg:h-[66px] px-5 lg:px-4 flex items-center justify-start lg:justify-center gap-3.5 lg:gap-4 ${
             idx < items.length - 1 ? "lg:border-r border-[#CCCAC5]" : ""
           }`}
         >
