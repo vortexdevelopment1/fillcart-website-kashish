@@ -279,6 +279,28 @@ const authClient = {
   },
 
   /**
+   * Authenticate (or auto-provision) with phone OTP and receive Central Auth tokens
+   * POST /auth/otp/login
+   */
+  async otpLogin({ challengeId, otp, phone, accountType = "CUSTOMER", fullName }) {
+    const response = await authHttp.post("/auth/otp/login", {
+      challengeId,
+      otp: otp.trim(),
+      phone: phone.trim(),
+      accountType,
+      ...(fullName ? { fullName: fullName.trim() } : {}),
+    });
+    if (response.data?.accessToken) {
+      setAccessToken(response.data.accessToken);
+      setSessionHint(true);
+    }
+    if (response.data?.refreshToken) {
+      setFallbackRefreshToken(response.data.refreshToken);
+    }
+    return response.data;
+  },
+
+  /**
    * Cross-tab coordinated token refresh using @fillcart/ui-web Web Locks API
    */
   async refreshAccessToken() {

@@ -111,9 +111,11 @@ export class OtpService {
 
     const challengeId = crypto.randomUUID();
     const otpLen = params.otpLength ?? 6;
+    const allowDemoOtp =
+      process.env.NODE_ENV !== "production" ||
+      process.env.ALLOW_DEMO_OTP === "true";
     const isDevDemoFallback =
-      process.env.NODE_ENV !== "production" &&
-      (!this.msg91AuthKey || !this.msg91TemplateId);
+      allowDemoOtp && (!this.msg91AuthKey || !this.msg91TemplateId);
     const rawOtp = isDevDemoFallback
       ? otpLen === 4
         ? "1234"

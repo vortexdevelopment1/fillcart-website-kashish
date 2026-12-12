@@ -27,7 +27,7 @@ const getErrorMessage = (err) => {
 
 export default function CustomerLoginPage() {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login, loginWithOtp } = useAuth();
   const [step, setStep] = useState("phone");
   const [contact, setContact] = useState("");
   const [password, setPassword] = useState("");
@@ -143,7 +143,7 @@ export default function CustomerLoginPage() {
       const res = await authClient.sendOtp({
         phone: formattedPhone,
         accountType: "CUSTOMER",
-        purpose: "PHONE_VERIFICATION",
+        purpose: "LOGIN",
       });
 
       if (res?.challengeId) {
@@ -187,22 +187,15 @@ export default function CustomerLoginPage() {
     setIsVerifyingOtp(true);
 
     try {
-      const res = await authClient.verifyOtp({
+      await loginWithOtp({
         challengeId,
         otp: entered,
         phone: formattedPhone,
         accountType: "CUSTOMER",
-        purpose: "PHONE_VERIFICATION",
       });
 
-      if (res?.verified || res?.success) {
-        setError("");
-        setStep("phone");
-        setLoginMode("password");
-        setInfoMessage("Phone verified successfully! Please enter your password to sign in.");
-      } else {
-        setError("OTP verification could not be completed.");
-      }
+      const redirectTarget = new URLSearchParams(window.location.search).get("redirect") || "/";
+      navigate(redirectTarget, { replace: true });
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
@@ -223,7 +216,7 @@ export default function CustomerLoginPage() {
       const res = await authClient.sendOtp({
         phone: formattedPhone,
         accountType: "CUSTOMER",
-        purpose: "PHONE_VERIFICATION",
+        purpose: "LOGIN",
       });
       if (res?.challengeId) {
         setChallengeId(res.challengeId);

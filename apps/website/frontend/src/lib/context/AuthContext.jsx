@@ -170,6 +170,21 @@ export function AuthProvider({ children }) {
   );
 
   /**
+   * Log in using phone number & OTP
+   */
+  const loginWithOtp = useCallback(
+    async ({ challengeId, otp, phone, accountType = "CUSTOMER", fullName }) => {
+      const data = await authClient.otpLogin({ challengeId, otp, phone, accountType, fullName });
+      if (data?.accessToken) {
+        updateSession(data.accessToken);
+        await hydrateProfile(data.accessToken);
+      }
+      return data;
+    },
+    [updateSession, hydrateProfile]
+  );
+
+  /**
    * Register a new account
    */
   const register = useCallback(
@@ -218,6 +233,7 @@ export function AuthProvider({ children }) {
     isAuthenticated: Boolean(accessToken),
     loading,
     login,
+    loginWithOtp,
     register,
     logout,
     refreshSession,
