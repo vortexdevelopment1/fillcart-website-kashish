@@ -81,21 +81,22 @@ export default function ProductSection({
 
       {/* 2. CARDS ROW / GRID */}
       {loading ? (
-        /* Loading Skeletons: 6 cards of the exact same size */
-        <div className="flex lg:grid gap-[13px] overflow-x-auto lg:overflow-visible no-scrollbar snap-x snap-mandatory lg:grid-cols-4 xl:grid-cols-6 pb-2 lg:pb-0">
+        /* Loading Shimmer Skeletons: 6 cards of the exact same size */
+        <div className="flex lg:grid gap-[13px] overflow-x-auto lg:overflow-visible no-scrollbar snap-x snap-mandatory lg:grid-cols-4 xl:grid-cols-6 pb-2 lg:pb-0" aria-busy="true" aria-label={`Loading ${title}`}>
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
-              className="w-[150px] min-w-[150px] sm:w-[176px] sm:min-w-[176px] md:w-[200px] md:min-w-[200px] lg:w-full lg:min-w-0 h-[280px] lg:h-[310.1px] rounded-[18px] border-[0.8px] border-[#E7E8E5] p-2 flex flex-col justify-between bg-white animate-pulse snap-start shrink-0 lg:shrink"
+              aria-hidden="true"
+              className="w-[150px] min-w-[150px] sm:w-[176px] sm:min-w-[176px] md:w-[200px] md:min-w-[200px] lg:w-full lg:min-w-0 h-[280px] lg:h-[310.1px] rounded-[18px] border-[0.8px] border-[#E7E8E5] p-2 flex flex-col justify-between bg-white snap-start shrink-0 lg:shrink"
             >
-              <div className="w-full aspect-square rounded-[12px] bg-[#F4F5F8]" />
+              <div className="w-full aspect-square rounded-[12px] shimmer" />
               <div className="space-y-2 mt-3.5">
-                <div className="h-3 bg-[#F4F5F8] rounded w-3/4" />
-                <div className="h-2.5 bg-[#F4F5F8] rounded w-1/2" />
+                <div className="h-3 shimmer rounded-full w-3/4" />
+                <div className="h-2.5 shimmer rounded-full w-1/2" />
               </div>
               <div className="mt-auto pt-2 flex items-end justify-between">
-                <div className="h-4 bg-[#F4F5F8] rounded w-12" />
-                <div className="w-[68px] h-[32px] rounded-full bg-[#F4F5F8]" />
+                <div className="h-4 shimmer rounded-full w-12" />
+                <div className="w-[68px] h-[32px] rounded-full shimmer" />
               </div>
             </div>
           ))}

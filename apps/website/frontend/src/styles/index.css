@@ -323,6 +323,34 @@ textarea:-webkit-autofill:active {
   transition: background-color 5000s ease-in-out 0s;
 }
 
+/* Smooth left-to-right shimmer skeleton loading effect */
+@keyframes fc-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #eceff2 25%,
+    #f7f8fa 50%,
+    #eceff2 75%
+  );
+  background-size: 200% 100%;
+  animation: fc-shimmer 1.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+    background: #eceff2;
+  }
+}
+
 /* Print styles for Legal Pages */
 @media print {
   body {

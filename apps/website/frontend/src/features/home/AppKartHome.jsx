@@ -170,19 +170,24 @@ export default function AppKartHome() {
 
           {/* Stores Content: 5 cards row */}
           {loadingStores ? (
-            <div className="flex xl:grid xl:grid-cols-5 gap-4 overflow-x-auto xl:overflow-x-visible no-scrollbar snap-x snap-mandatory xl:snap-none scroll-smooth pb-1 xl:pb-0">
+            <div
+              aria-busy="true"
+              aria-label="Loading nearby stores"
+              className="flex xl:grid xl:grid-cols-5 gap-4 overflow-x-auto xl:overflow-x-visible no-scrollbar snap-x snap-mandatory xl:snap-none scroll-smooth pb-1 xl:pb-0"
+            >
               {Array.from({ length: 5 }).map((_, i) => (
                 <div
                   key={i}
-                  className="w-[230.4px] min-w-[230.4px] max-w-[230.4px] xl:w-full xl:min-w-0 xl:max-w-none shrink-0 xl:shrink snap-start h-[167.25px] rounded-[18px] border-[0.8px] border-[#E6E8E5] overflow-hidden bg-white animate-pulse"
+                  aria-hidden="true"
+                  className="w-[230.4px] min-w-[230.4px] max-w-[230.4px] xl:w-full xl:min-w-0 xl:max-w-none shrink-0 xl:shrink snap-start h-[167.25px] rounded-[18px] border-[0.8px] border-[#E6E8E5] overflow-hidden bg-white"
                 >
-                  <div className="h-[104px] bg-[#F4F5F8]" />
+                  <div className="h-[104px] shimmer" />
                   <div className="h-[63.25px] px-[14px] flex items-center justify-between">
                     <div className="space-y-1.5">
-                      <div className="h-[13px] bg-[#ECEEF2] rounded w-24" />
-                      <div className="h-[9px] bg-[#ECEEF2] rounded w-16" />
+                      <div className="h-[13px] shimmer rounded-full w-24" />
+                      <div className="h-[9px] shimmer rounded-full w-16" />
                     </div>
-                    <div className="h-[14px] w-[14px] bg-[#ECEEF2] rounded" />
+                    <div className="h-[14px] w-[14px] shimmer rounded-full" />
                   </div>
                 </div>
               ))}
@@ -321,20 +326,25 @@ export default function AppKartHome() {
 
           {/* Cards Grid: 6 equal columns with 13px gap */}
           {loadingChill ? (
-            <div className="flex lg:grid gap-[13px] overflow-x-auto lg:overflow-visible no-scrollbar snap-x snap-mandatory lg:grid-cols-4 xl:grid-cols-6 pb-2 lg:pb-0">
+            <div
+              aria-busy="true"
+              aria-label="Loading frozen favourites"
+              className="flex lg:grid gap-[13px] overflow-x-auto lg:overflow-visible no-scrollbar snap-x snap-mandatory lg:grid-cols-4 xl:grid-cols-6 pb-2 lg:pb-0"
+            >
               {Array.from({ length: 6 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="w-[150px] min-w-[150px] sm:w-[176px] sm:min-w-[176px] md:w-[200px] md:min-w-[200px] lg:w-full lg:min-w-0 h-[280px] lg:h-[310.1px] rounded-[18px] border-[0.8px] border-[#E7E8E5] p-2 flex flex-col justify-between bg-white animate-pulse snap-start shrink-0 lg:shrink"
+                  aria-hidden="true"
+                  className="w-[150px] min-w-[150px] sm:w-[176px] sm:min-w-[176px] md:w-[200px] md:min-w-[200px] lg:w-full lg:min-w-0 h-[280px] lg:h-[310.1px] rounded-[18px] border-[0.8px] border-[#E7E8E5] p-2 flex flex-col justify-between bg-white snap-start shrink-0 lg:shrink"
                 >
-                  <div className="w-full aspect-square rounded-[12px] bg-[#F4F5F8]" />
+                  <div className="w-full aspect-square rounded-[12px] shimmer" />
                   <div className="space-y-2 mt-3.5">
-                    <div className="h-3 bg-[#F4F5F8] rounded w-3/4" />
-                    <div className="h-2.5 bg-[#F4F5F8] rounded w-1/2" />
+                    <div className="h-3 shimmer rounded-full w-3/4" />
+                    <div className="h-2.5 shimmer rounded-full w-1/2" />
                   </div>
                   <div className="mt-auto pt-2 flex items-end justify-between">
-                    <div className="h-4 bg-[#F4F5F8] rounded w-12" />
-                    <div className="w-[68px] h-[32px] rounded-full bg-[#F4F5F8]" />
+                    <div className="h-4 shimmer rounded-full w-12" />
+                    <div className="w-[68px] h-[32px] rounded-full shimmer" />
                   </div>
                 </div>
               ))}
