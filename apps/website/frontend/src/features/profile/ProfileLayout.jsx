@@ -124,7 +124,7 @@ export default function ProfileLayout({
         className="bg-[#F6F6F2] min-h-screen text-[#101828] flex flex-col"
         style={{ fontFamily: "var(--font-sans, 'Manrope', sans-serif)" }}
       >
-        <Navbar />
+        <Navbar hideCategoryNav />
         <main className="flex-1 flex flex-col items-center justify-center p-8 text-center">
           <Loader2 size={32} className="animate-spin text-[#F5B800] mb-3" />
           <p className="text-sm font-semibold text-[#667085]">Checking your session...</p>
@@ -141,7 +141,7 @@ export default function ProfileLayout({
         className="bg-[#F6F6F2] min-h-screen text-[#101828] flex flex-col selection:bg-[#FFE9A8] selection:text-[#101828]"
         style={{ fontFamily: "var(--font-sans, 'Manrope', sans-serif)" }}
       >
-        <Navbar />
+        <Navbar hideCategoryNav />
         <main className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-1 flex items-center justify-center">
           <div className="bg-white border border-[#ECECE6] rounded-[20px] p-8 sm:p-12 text-center max-w-md w-full shadow-xs space-y-4">
             <div className="w-14 h-14 bg-[#FFF4CC] text-[#101828] rounded-full flex items-center justify-center mx-auto border border-[#F5B800]/30">
@@ -178,7 +178,7 @@ export default function ProfileLayout({
       className="bg-[#F6F6F2] min-h-screen text-[#101828] flex flex-col selection:bg-[#FFE9A8] selection:text-[#101828]"
       style={{ fontFamily: "var(--font-sans, 'Manrope', sans-serif)" }}
     >
-      <Navbar />
+      <Navbar hideCategoryNav />
 
       <main className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
         {/* Breadcrumb Navigation (desktop/tablet >=860px only; mobile uses clean header/back button) */}
