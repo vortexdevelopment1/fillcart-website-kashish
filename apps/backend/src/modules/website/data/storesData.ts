@@ -612,7 +612,7 @@ export const FRESH_MART_SECTIONS = [
             id: "store-fm-amul-taaza-milk",
             slug: "amul-taaza-milk",
             name: "Amul Taaza Toned Milk",
-            image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688069/fillcart/products/product-milk.svg",
+            image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064760/fillcart/products/farm-fresh-milk.jpg",
             unit: "1 L",
             optionsCount: 2,
             rating: 4.9,

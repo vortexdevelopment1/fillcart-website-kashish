@@ -104,7 +104,7 @@ export const relatedProducts = [
     oldPrice: 340,
     discount: "13% OFF",
     discountPercent: 13,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688065/fillcart/products/nourishing-shampoo.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064758/fillcart/products/nourishing-shampoo.jpg",
   },
   {
     id: "rel-4",
@@ -339,7 +339,7 @@ export const productOverrides = {
     unit: "1 L",
     price: 68,
     oldPrice: 72,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688069/fillcart/products/product-milk.svg",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064760/fillcart/products/farm-fresh-milk.jpg",
     rating: 4.9,
     reviewsCount: "4.1K",
     boughtThisWeek: "15K+ bought this week", // TEMP DEFAULT
@@ -475,7 +475,7 @@ export const productOverrides = {
     unit: "500 ml",
     price: 129,
     oldPrice: 159,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688052/fillcart/products/citrus-surface-cleaner.svg",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064757/fillcart/products/citrus-surface-cleaner.jpg",
     rating: 4.6,
     reviewsCount: "1.1K",
     boughtThisWeek: "3K+ bought this week", // TEMP DEFAULT
@@ -665,7 +665,7 @@ export const productOverrides = {
     unit: "340 ml",
     price: 295,
     oldPrice: 340,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688065/fillcart/products/nourishing-shampoo.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064758/fillcart/products/nourishing-shampoo.jpg",
     rating: 4.6,
     reviewsCount: "1.9K",
     boughtThisWeek: "5K+ bought this week", // TEMP DEFAULT

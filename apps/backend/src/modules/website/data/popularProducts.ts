@@ -28,7 +28,7 @@ export const POPULAR_PRODUCTS = [
     unit: "1 L",
     price: 68,
     oldPrice: 72,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688069/fillcart/products/product-milk.svg",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064760/fillcart/products/farm-fresh-milk.jpg",
     categoryKey: "dairy",
   },
   {

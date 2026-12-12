@@ -41,7 +41,7 @@ export const DAILY_CARE_PRODUCTS = [
     unit: "340 ml",
     price: 295,
     oldPrice: 340,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688065/fillcart/products/nourishing-shampoo.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064758/fillcart/products/nourishing-shampoo.jpg",
     categoryKey: "daily",
   },
   {

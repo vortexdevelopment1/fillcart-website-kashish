@@ -31,7 +31,7 @@ export const HOME_ESSENTIALS_PRODUCTS = [
     unit: "500 ml",
     price: 129,
     oldPrice: 159,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688052/fillcart/products/citrus-surface-cleaner.svg",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064757/fillcart/products/citrus-surface-cleaner.jpg",
     categoryKey: "home",
   },
   {
