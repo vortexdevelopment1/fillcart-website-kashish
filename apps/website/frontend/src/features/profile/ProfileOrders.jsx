@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   ShoppingBag,
   AlertCircle,
   Loader2,
   RefreshCw,
   X,
+  Check,
   ArrowRight,
   Clock,
   CheckCircle2,
@@ -18,9 +19,18 @@ import { normalizeProductImageUrl } from "../../services/catalogService.js";
 
 export default function ProfileOrders() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { user, loadingUser, refreshCart } = useCart();
   const [orders, setOrders] = useState([]);
-  const [orderFilter, setOrderFilter] = useState("All");
+  const [orderFilter, setOrderFilter] = useState(
+    () => location.state?.initialFilter || "All"
+  );
+
+  useEffect(() => {
+    if (location.state?.initialFilter) {
+      setOrderFilter(location.state.initialFilter);
+    }
+  }, [location.state]);
   const [loadingOrders, setLoadingOrders] = useState(true);
   const [orderError, setOrderError] = useState("");
   const [selectedOrderDetails, setSelectedOrderDetails] = useState(null);
@@ -329,16 +339,101 @@ export default function ProfileOrders() {
               : "Recent order";
 
             return (
-              <article
-                key={order.id || order.orderId}
-                style={{
-                  backgroundColor: "#FFFFFF",
-                  border: "1px solid #ECECE6",
-                  borderRadius: "20px",
-                  boxShadow: "0 1px 2px rgba(16,24,40,.04)",
-                }}
-                className="flex flex-col gap-3 sm:gap-4 p-3.5 sm:p-5 md:px-[28px] md:py-[24px] w-full overflow-hidden"
-              >
+              <React.Fragment key={order.id || order.orderId}>
+                {/* MOBILE-ONLY BLINKIT-STYLE COMPACT ORDER ROW (< 860px): tap card to open full order details */}
+                <button
+                  type="button"
+                  onClick={() => handleOpenDetails(order)}
+                  style={{
+                    backgroundColor: "#FFFFFF",
+                    border: "1px solid #ECECE6",
+                    borderRadius: "16px",
+                    boxShadow: "0 1px 2px rgba(16,24,40,.04)",
+                  }}
+                  className="min-[860px]:hidden w-full text-left p-3.5 flex flex-col gap-3 hover:bg-[#FAFBF9] transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center justify-between gap-3 w-full">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className={`w-10 h-10 rounded-[11px] flex items-center justify-center shrink-0 ${
+                          isDelivered
+                            ? "bg-[#E6F4EA] text-[#087B1C]"
+                            : isCancelled
+                            ? "bg-[#FEECEC] text-[#B42318]"
+                            : "bg-[#FFF4CC] text-[#936D00]"
+                        }`}
+                      >
+                        {isDelivered ? (
+                          <Check size={20} strokeWidth={2.5} />
+                        ) : isCancelled ? (
+                          <X size={19} strokeWidth={2.5} />
+                        ) : (
+                          <Clock size={18} strokeWidth={2.2} />
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[14.5px] leading-[19px] font-extrabold text-[#101828] truncate">
+                          {statusInfo.label} · #{order.orderNumber || order.orderId || order.id}
+                        </div>
+                        <div className="text-[12px] leading-[16px] text-[#667085] font-medium mt-0.5 truncate">
+                          ₹{order.total} • {formattedDate}
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowRight size={17} className="shrink-0 text-[#475467]" />
+                  </div>
+
+                  {/* Product Thumbnails Strip */}
+                  {order.items && order.items.length > 0 && (
+                    <div className="flex items-center gap-2 overflow-x-auto no-scrollbar w-full">
+                      {order.items.slice(0, 5).map((item, idx) => {
+                        const itemName = item.name || item.nameSnapshot || "Item";
+                        const itemImage = normalizeProductImageUrl(
+                          item.image || item.imageSnapshot || item.primaryImageUrl || ""
+                        );
+                        const imgKey = `mob-${order.id || order.orderId}-${item.id || idx}`;
+                        const hasValidImage = Boolean(itemImage) && !brokenImages[imgKey];
+                        return (
+                          <div
+                            key={item.id || idx}
+                            className="w-14 h-14 rounded-[12px] border border-[#ECECE6] bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden"
+                          >
+                            {hasValidImage ? (
+                              <img
+                                src={itemImage}
+                                alt={itemName}
+                                className="w-full h-full object-contain rounded-[8px]"
+                                onError={() =>
+                                  setBrokenImages((prev) => ({ ...prev, [imgKey]: true }))
+                                }
+                              />
+                            ) : (
+                              <span className="text-[11px] font-bold text-[#667085]">
+                                {itemName.slice(0, 2).toUpperCase() || "FC"}
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })}
+                      {order.items.length > 5 && (
+                        <div className="w-14 h-14 rounded-[12px] border border-[#ECECE6] bg-[#F2F2EC] text-[#475467] text-[12px] font-bold flex items-center justify-center shrink-0">
+                          +{order.items.length - 5}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </button>
+
+                {/* DESKTOP/TABLET ORDER CARD (>= 860px): unchanged */}
+                <article
+                  style={{
+                    backgroundColor: "#FFFFFF",
+                    border: "1px solid #ECECE6",
+                    borderRadius: "20px",
+                    boxShadow: "0 1px 2px rgba(16,24,40,.04)",
+                  }}
+                  className="hidden min-[860px]:flex flex-col gap-3 sm:gap-4 p-3.5 sm:p-5 md:px-[28px] md:py-[24px] w-full overflow-hidden"
+                >
                 {/* Row 1: Order #<id> + Date/Store + Status pill */}
                 <div className="flex items-start justify-between gap-2 sm:gap-4 flex-wrap">
                   <div className="min-w-0">
@@ -663,6 +758,7 @@ export default function ProfileOrders() {
                   </div>
                 </div>
               </article>
+              </React.Fragment>
             );
           })}
         </div>

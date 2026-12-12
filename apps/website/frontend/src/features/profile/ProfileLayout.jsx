@@ -10,6 +10,8 @@ import {
   ArrowRight,
   ChevronRight,
   ChevronLeft,
+  RotateCcw,
+  Headphones,
   Loader2,
 } from "lucide-react";
 import Navbar from "../../components/layout/Navbar.jsx";
@@ -68,6 +70,38 @@ export default function ProfileLayout({
       navigate("/", { replace: true });
     }
   };
+
+  const mobileMenuItems = [
+    {
+      id: "orders",
+      label: "My Orders",
+      desc: "Track, view and reorder your orders",
+      path: "/profile/orders",
+      icon: ShoppingBag,
+    },
+    {
+      id: "returns",
+      label: "Returns & Refunds",
+      desc: "Check return status and request refund",
+      path: "/profile/orders",
+      state: { mobileDetail: true, initialFilter: "Cancelled" },
+      icon: RotateCcw,
+    },
+    {
+      id: "addresses",
+      label: "My Addresses",
+      desc: "Saved addresses for faster checkout",
+      path: "/profile/addresses",
+      icon: MapPin,
+    },
+    {
+      id: "prescriptions",
+      label: "My Prescriptions",
+      desc: "Upload and manage your prescriptions",
+      path: "/profile/prescriptions",
+      icon: FileText,
+    },
+  ];
 
   const menuItems = [
     { id: "orders", label: "My Orders", shortLabel: "Orders", path: "/profile/orders", icon: ShoppingBag },
@@ -139,10 +173,10 @@ export default function ProfileLayout({
       <Navbar />
 
       <main className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
-        {/* Breadcrumb Navigation: 13-14px, #667085, current page #101828 */}
+        {/* Breadcrumb Navigation (desktop/tablet >=860px only; mobile uses clean header/back button) */}
         <nav
           aria-label="Breadcrumb"
-          className="text-[13px] sm:text-[14px] text-[#667085] mb-6 flex items-center gap-2 font-medium"
+          className="hidden min-[860px]:flex text-[13px] sm:text-[14px] text-[#667085] mb-6 items-center gap-2 font-medium"
         >
           <Link
             to="/"
@@ -167,224 +201,168 @@ export default function ProfileLayout({
           </span>
         </nav>
 
-        {/* MOBILE-ONLY VIEW (< 860px): either stacked vertical menu card OR left compact card + right detail card */}
+        {/* MOBILE-ONLY VIEW (< 860px): App-style My Account menu OR full-width detail page */}
         <div className="min-[860px]:hidden w-full">
           {!showMobileDetail ? (
-            <div className="flex flex-col gap-4">
-              {/* 1. Profile card */}
-              <div
+            <div className="flex flex-col gap-3">
+              {/* Mobile Header */}
+              <div className="pb-1">
+                <h1 className="m-0 text-[26px] leading-[32px] font-extrabold text-[#101828]">
+                  My Account
+                </h1>
+                <p className="m-0 mt-1 text-[13px] leading-[18px] text-[#667085] font-medium">
+                  Manage your profile, orders and more
+                </p>
+              </div>
+
+              {/* 1. Profile Card (tap to edit account details) */}
+              <Link
+                to="/profile/account"
+                state={{ mobileDetail: true }}
+                onClick={() => setShowMobileDetail(true)}
                 style={{
                   backgroundColor: "#FFFFFF",
                   border: "1px solid #ECECE6",
-                  borderRadius: "20px",
+                  borderRadius: "18px",
                   boxShadow: "0 1px 2px rgba(16,24,40,.04)",
-                  padding: "24px 20px",
                 }}
-                className="flex flex-col items-center text-center"
+                className="flex items-center justify-between gap-3.5 px-4 py-3.5 hover:bg-[#FAFBF9] transition-colors"
               >
-                {user?.profile_picture ? (
-                  <img
-                    src={user.profile_picture}
-                    alt={displayName}
-                    className="w-[72px] h-[72px] rounded-full object-cover border border-[#ECECE6]"
-                  />
-                ) : (
-                  <div
-                    style={{
-                      backgroundColor: "#F5B800",
-                      color: "#101828",
-                      width: "72px",
-                      height: "72px",
-                      borderRadius: "999px",
-                      fontSize: "26px",
-                      fontWeight: 800,
-                    }}
-                    className="flex items-center justify-center shrink-0"
-                  >
-                    {userInitial}
+                <div className="flex items-center gap-3.5 min-w-0">
+                  {user?.profile_picture ? (
+                    <img
+                      src={user.profile_picture}
+                      alt={displayName}
+                      className="w-[56px] h-[56px] rounded-full object-cover border border-[#ECECE6] shrink-0"
+                    />
+                  ) : (
+                    <div
+                      style={{
+                        backgroundColor: "#F5B800",
+                        color: "#101828",
+                      }}
+                      className="w-[56px] h-[56px] rounded-full flex items-center justify-center text-[20px] font-extrabold shrink-0"
+                    >
+                      {userInitial}
+                    </div>
+                  )}
+
+                  <div className="min-w-0">
+                    <h2 className="m-0 text-[16px] leading-[22px] font-extrabold text-[#101828] truncate">
+                      {displayName}
+                    </h2>
+                    {showContactLine && (
+                      <p className="m-0 mt-0.5 text-[12.5px] leading-[17px] text-[#667085] font-medium truncate">
+                        {displayContact}
+                      </p>
+                    )}
                   </div>
-                )}
+                </div>
+                <ChevronRight size={18} className="shrink-0 text-[#475467]" />
+              </Link>
 
-                <h2
-                  style={{
-                    fontSize: "18px",
-                    fontWeight: 800,
-                    color: "#101828",
-                    marginTop: "12px",
-                  }}
-                  className="truncate w-full m-0"
-                >
-                  {displayName}
-                </h2>
+              {/* 2. Menu Cards (ONLY: My Orders, Returns & Refunds, My Addresses, My Prescriptions) */}
+              <nav aria-label="Profile navigation" className="flex flex-col gap-2.5">
+                {mobileMenuItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.id}
+                      to={item.path}
+                      state={item.state || { mobileDetail: true }}
+                      onClick={() => setShowMobileDetail(true)}
+                      style={{
+                        backgroundColor: "#FFFFFF",
+                        border: "1px solid #ECECE6",
+                        borderRadius: "16px",
+                        boxShadow: "0 1px 2px rgba(16,24,40,.04)",
+                      }}
+                      className="flex items-center justify-between gap-3 px-4 py-3.5 hover:bg-[#FAFBF9] transition-colors"
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="w-9 h-9 rounded-[11px] bg-[#F7F6F1] flex items-center justify-center shrink-0">
+                          <Icon size={18} strokeWidth={1.9} className="text-[#101828]" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-[14.5px] leading-[20px] font-bold text-[#101828] truncate">
+                            {item.label}
+                          </div>
+                          <div className="text-[12px] leading-[16px] text-[#667085] font-medium truncate mt-0.5">
+                            {item.desc}
+                          </div>
+                        </div>
+                      </div>
+                      <ChevronRight size={17} className="shrink-0 text-[#475467]" />
+                    </Link>
+                  );
+                })}
+              </nav>
 
-                {showContactLine && (
-                  <p
-                    style={{
-                      fontSize: "14px",
-                      color: "#667085",
-                      fontWeight: 500,
-                      marginTop: "4px",
-                    }}
-                    className="truncate w-full m-0"
-                  >
-                    {displayContact}
-                  </p>
-                )}
-              </div>
-
-              {/* 2. Vertical stacked Menu card (no horizontal scroll) */}
+              {/* 3. Need Help? Card */}
               <div
                 style={{
-                  backgroundColor: "#FFFFFF",
-                  border: "1px solid #ECECE6",
-                  borderRadius: "20px",
-                  boxShadow: "0 1px 2px rgba(16,24,40,.04)",
-                  padding: "18px 14px",
+                  background: "linear-gradient(90deg, #FFF7E0 0%, #FFF2CC 100%)",
+                  border: "1px solid #F7E4A6",
+                  borderRadius: "16px",
                 }}
-                className="flex flex-col"
+                className="flex items-center justify-between gap-3 px-4 py-3.5"
               >
-                <div
-                  style={{
-                    fontSize: "12px",
-                    fontWeight: 700,
-                    letterSpacing: "0.08em",
-                    color: "#667085",
-                    marginBottom: "8px",
-                    paddingLeft: "8px",
-                  }}
-                  className="uppercase"
-                >
-                  MY ACCOUNT
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-[11px] bg-white/80 flex items-center justify-center shrink-0">
+                    <Headphones size={18} strokeWidth={1.9} className="text-[#101828]" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[13.5px] leading-[18px] font-extrabold text-[#101828]">
+                      Need Help?
+                    </div>
+                    <div className="text-[11.5px] leading-[15px] text-[#667085] font-medium truncate">
+                      Our support team is here for you
+                    </div>
+                  </div>
                 </div>
-
-                <nav aria-label="Profile navigation" className="flex flex-col gap-1">
-                  {menuItems.map((item) => {
-                    const Icon = item.icon;
-                    const isActive = activeTab === item.id;
-
-                    return (
-                      <Link
-                        key={item.id}
-                        to={item.path}
-                        state={{ mobileDetail: true }}
-                        onClick={() => setShowMobileDetail(true)}
-                        style={{
-                          minHeight: "48px",
-                          borderRadius: "12px",
-                          backgroundColor: isActive ? "#FFF4CC" : "transparent",
-                          color: "#101828",
-                          fontSize: "14px",
-                          fontWeight: isActive ? 700 : 600,
-                          padding: "0 12px",
-                        }}
-                        className="flex items-center justify-between gap-3 transition-colors hover:bg-[#F6F6F2] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#F5B800]"
-                      >
-                        <span className="flex items-center gap-3 min-w-0">
-                          <Icon
-                            size={18}
-                            strokeWidth={1.8}
-                            style={{ color: isActive ? "#101828" : "#667085" }}
-                            className="shrink-0"
-                          />
-                          <span className="truncate">{item.label}</span>
-                        </span>
-                        <ChevronRight size={16} className="shrink-0 text-[#98A2B3]" />
-                      </Link>
-                    );
-                  })}
-                </nav>
+                <Link
+                  to="/contact"
+                  className="shrink-0 inline-flex items-center gap-1 bg-white text-[#101828] text-[12px] font-bold px-3.5 py-2 rounded-full border border-[#ECECE6] shadow-xs hover:bg-[#FAFBF9]"
+                >
+                  <span>Contact Us</span>
+                  <ChevronRight size={13} />
+                </Link>
               </div>
 
-              {/* 3. Logout card */}
+              {/* 4. Logout Card */}
               <button
                 type="button"
                 onClick={() => setShowLogoutConfirm(true)}
                 style={{
                   backgroundColor: "#FFFFFF",
                   border: "1px solid #ECECE6",
-                  borderRadius: "20px",
+                  borderRadius: "16px",
                   boxShadow: "0 1px 2px rgba(16,24,40,.04)",
-                  minHeight: "52px",
-                  padding: "0 20px",
+                  minHeight: "48px",
+                  padding: "0 16px",
                   color: "#B42318",
-                  fontSize: "15px",
+                  fontSize: "14px",
                   fontWeight: 700,
                 }}
-                className="w-full flex items-center gap-3 hover:bg-rose-50/40 transition-colors cursor-pointer text-left focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#B42318]"
+                className="w-full flex items-center gap-3 hover:bg-rose-50/40 transition-colors cursor-pointer text-left"
               >
-                <LogOut size={20} strokeWidth={1.8} className="shrink-0 text-[#B42318]" />
+                <LogOut size={18} strokeWidth={1.9} className="shrink-0 text-[#B42318]" />
                 <span>Logout</span>
               </button>
             </div>
           ) : (
-            /* Mobile Detail Split View: compact left card (all pages) + right page detail card */
-            <div className="flex flex-row gap-2.5 items-start w-full">
-              {/* Compact Left Card */}
-              <aside
-                style={{
-                  backgroundColor: "#FFFFFF",
-                  border: "1px solid #ECECE6",
-                  borderRadius: "16px",
-                  boxShadow: "0 1px 2px rgba(16,24,40,.04)",
-                  padding: "10px 6px",
-                }}
-                className="w-[92px] shrink-0 flex flex-col gap-1 sticky top-[88px]"
+            /* Mobile Detail View: Full-width clean page with back button (no cramped 92px rail) */
+            <div className="flex flex-col gap-3.5 w-full">
+              <button
+                type="button"
+                onClick={() => setShowMobileDetail(false)}
+                className="self-start inline-flex items-center gap-1.5 text-[13px] font-bold text-[#101828] bg-white border border-[#ECECE6] rounded-full px-3.5 py-1.5 shadow-xs hover:bg-[#F6F6F2] cursor-pointer"
               >
-                <button
-                  type="button"
-                  onClick={() => setShowMobileDetail(false)}
-                  className="flex items-center justify-center gap-0.5 py-1.5 px-1 rounded-[10px] text-[11px] font-bold text-[#667085] hover:bg-[#F6F6F2] cursor-pointer mb-1"
-                  aria-label="Back to My Account menu"
-                >
-                  <ChevronLeft size={14} className="shrink-0" />
-                  <span>Menu</span>
-                </button>
+                <ChevronLeft size={16} className="shrink-0" />
+                <span>Back to My Account</span>
+              </button>
 
-                <nav aria-label="Profile pages" className="flex flex-col gap-1">
-                  {menuItems.map((item) => {
-                    const Icon = item.icon;
-                    const isActive = activeTab === item.id;
-
-                    return (
-                      <Link
-                        key={item.id}
-                        to={item.path}
-                        state={{ mobileDetail: true }}
-                        aria-current={isActive ? "page" : undefined}
-                        style={{
-                          backgroundColor: isActive ? "#FFF4CC" : "transparent",
-                          color: isActive ? "#101828" : "#475467",
-                          borderRadius: "10px",
-                        }}
-                        className="flex flex-col items-center justify-center gap-1 py-2.5 px-1 text-center transition-colors hover:bg-[#F6F6F2]"
-                      >
-                        <Icon
-                          size={17}
-                          strokeWidth={1.9}
-                          style={{ color: isActive ? "#101828" : "#667085" }}
-                          className="shrink-0"
-                        />
-                        <span className={`text-[10px] leading-[12px] break-words w-full ${isActive ? "font-bold" : "font-semibold"}`}>
-                          {item.shortLabel}
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </nav>
-
-                <button
-                  type="button"
-                  onClick={() => setShowLogoutConfirm(true)}
-                  className="mt-1 pt-2 border-t border-[#ECECE6] flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-[10px] text-[#B42318] hover:bg-rose-50/40 cursor-pointer"
-                  aria-label="Logout"
-                >
-                  <LogOut size={16} strokeWidth={1.9} className="shrink-0" />
-                  <span className="text-[10px] leading-[12px] font-bold">Logout</span>
-                </button>
-              </aside>
-
-              {/* Right Detail Card */}
-              <section className="flex-1 min-w-0 flex flex-col gap-3">
+              <section className="w-full min-w-0 flex flex-col gap-3">
                 {children}
               </section>
             </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Plus, Edit3, Trash2, X, Navigation, Loader2 } from "lucide-react";
+import { Plus, Edit3, Trash2, X, Navigation, Loader2, Home, Briefcase, MapPin, MoreVertical } from "lucide-react";
 import ProfileLayout from "./ProfileLayout.jsx";
 import { useCart } from "../../lib/context/CartContext.jsx";
 import customerService from "../../services/customerService.js";
@@ -23,6 +23,7 @@ export default function ProfileAddresses() {
   const [isDetectingGps, setIsDetectingGps] = useState(false);
   const [addressFormError, setAddressFormError] = useState("");
   const [savingAddress, setSavingAddress] = useState(false);
+  const [openMenuId, setOpenMenuId] = useState(null);
 
   const initialForm = {
     label: "Home",
@@ -201,7 +202,7 @@ export default function ProfileAddresses() {
 
   return (
     <ProfileLayout activeTab="addresses" pageName="Addresses">
-      {/* 1. Header Card */}
+      {/* 1. Header Card (hidden on mobile <860px where Blinkit-style compact header renders below) */}
       <div
         style={{
           backgroundColor: "#FFFFFF",
@@ -209,7 +210,7 @@ export default function ProfileAddresses() {
           borderRadius: "20px",
           boxShadow: "0 1px 2px rgba(16,24,40,.04)",
         }}
-        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 md:gap-4 p-4 sm:p-5 md:px-[28px] md:py-[24px] w-full overflow-hidden"
+        className="hidden min-[860px]:flex flex-col sm:flex-row sm:items-center justify-between gap-3 md:gap-4 p-4 sm:p-5 md:px-[28px] md:py-[24px] w-full overflow-hidden"
       >
         <div className="min-w-0">
           <h1
@@ -309,9 +310,141 @@ export default function ProfileAddresses() {
         </div>
       )}
 
-      {/* 2. 2-column grid of address cards */}
+      {/* MOBILE-ONLY BLINKIT-STYLE HEADER (< 860px) */}
+      <div className="min-[860px]:hidden flex flex-col items-start gap-2 pt-1 pb-1">
+        <h1 className="m-0 text-[22px] leading-[28px] font-extrabold text-[#101828]">
+          My addresses
+        </h1>
+        <button
+          type="button"
+          onClick={handleOpenAddAddress}
+          className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#0C831F] hover:opacity-80 cursor-pointer bg-transparent border-0 p-0"
+        >
+          <Plus size={16} strokeWidth={2.5} />
+          <span>Add new address</span>
+        </button>
+      </div>
+
+      {/* 2a. MOBILE-ONLY BLINKIT-STYLE ADDRESS ROWS (< 860px) */}
       {!loading && displayAddresses.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div
+          style={{
+            backgroundColor: "#FFFFFF",
+            border: "1px solid #ECECE6",
+            borderRadius: "18px",
+            boxShadow: "0 1px 2px rgba(16,24,40,.04)",
+          }}
+          className="min-[860px]:hidden flex flex-col divide-y divide-[#F0F0EA]"
+        >
+          {displayAddresses.map((addr) => {
+            const labelLower = (addr.label || "home").toLowerCase();
+            const LabelIcon = labelLower.includes("work") || labelLower.includes("office")
+              ? Briefcase
+              : labelLower.includes("other")
+              ? MapPin
+              : Home;
+            const fullAddr = [
+              addr.addressLine1 || addr.street || addr.address,
+              addr.addressLine2,
+              addr.city,
+              addr.state,
+            ]
+              .filter(Boolean)
+              .join(", ") + (addr.pincode ? ` - ${addr.pincode}` : "");
+
+            return (
+              <div
+                key={`mob-${addr.id}`}
+                className="relative flex items-start gap-3 px-3.5 py-3.5"
+              >
+                <div className="w-10 h-10 rounded-[11px] bg-[#F7F6F1] flex items-center justify-center shrink-0 mt-0.5">
+                  <LabelIcon size={18} strokeWidth={2} className="text-[#C99100]" />
+                </div>
+
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[14.5px] leading-[19px] font-extrabold text-[#101828]">
+                      {addr.label || "Home"}
+                    </span>
+                    {addr.isDefault && (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E6F4EA] text-[#16603A]">
+                        Default
+                      </span>
+                    )}
+                  </div>
+                  <p className="m-0 mt-0.5 text-[12.5px] leading-[18px] text-[#667085] break-words">
+                    {fullAddr}
+                  </p>
+                </div>
+
+                <div className="relative shrink-0">
+                  <button
+                    type="button"
+                    aria-label="Address options"
+                    onClick={() =>
+                      setOpenMenuId((prev) => (prev === addr.id ? null : addr.id))
+                    }
+                    className="w-8 h-8 rounded-full flex items-center justify-center text-[#0C831F] hover:bg-[#F6F6F2] cursor-pointer"
+                  >
+                    <MoreVertical size={18} />
+                  </button>
+
+                  {openMenuId === addr.id && (
+                    <div
+                      style={{
+                        backgroundColor: "#FFFFFF",
+                        border: "1px solid #ECECE6",
+                        borderRadius: "12px",
+                        boxShadow: "0 8px 24px rgba(16,24,40,.12)",
+                      }}
+                      className="absolute right-0 top-9 z-30 w-40 py-1 flex flex-col"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpenMenuId(null);
+                          handleOpenEditAddress(addr);
+                        }}
+                        className="px-3 py-2 text-left text-[13px] font-semibold text-[#101828] hover:bg-[#F6F6F2] flex items-center gap-2 cursor-pointer"
+                      >
+                        <Edit3 size={14} />
+                        <span>Edit</span>
+                      </button>
+                      {!addr.isDefault && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setOpenMenuId(null);
+                            handleSetDefault(addr.id);
+                          }}
+                          className="px-3 py-2 text-left text-[13px] font-semibold text-[#101828] hover:bg-[#F6F6F2] cursor-pointer"
+                        >
+                          Set as default
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpenMenuId(null);
+                          handleDeleteAddress(addr.id);
+                        }}
+                        className="px-3 py-2 text-left text-[13px] font-semibold text-[#B42318] hover:bg-rose-50 flex items-center gap-2 cursor-pointer"
+                      >
+                        <Trash2 size={14} />
+                        <span>Delete</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* 2b. DESKTOP/TABLET 2-column grid of address cards (>= 860px, unchanged) */}
+      {!loading && displayAddresses.length > 0 && (
+        <div className="hidden min-[860px]:grid grid-cols-1 sm:grid-cols-2 gap-4">
           {displayAddresses.map((addr) => (
           <div
             key={addr.id}
