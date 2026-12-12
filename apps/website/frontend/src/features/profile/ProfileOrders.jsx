@@ -140,44 +140,39 @@ export default function ProfileOrders() {
           border: "1px solid #ECECE6",
           borderRadius: "20px",
           boxShadow: "0 1px 2px rgba(16,24,40,.04)",
-          padding: "24px 28px",
         }}
-        className="flex flex-col md:flex-row md:items-center justify-between gap-4"
+        className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 md:gap-4 p-4 sm:p-5 md:px-[28px] md:py-[24px] w-full overflow-hidden"
       >
-        <div>
+        <div className="min-w-0">
           <h1
             style={{
-              fontSize: "30px",
               fontWeight: 800,
               color: "#101828",
-              lineHeight: "36px",
             }}
-            className="m-0"
+            className="m-0 text-[22px] leading-[28px] sm:text-[26px] sm:leading-[32px] md:text-[30px] md:leading-[36px]"
           >
             My Orders
           </h1>
           <p
             style={{
-              fontSize: "15px",
               color: "#667085",
               marginTop: "4px",
             }}
-            className="m-0"
+            className="m-0 text-[13px] leading-[18px] md:text-[15px] md:leading-[22px]"
           >
             Track ongoing orders and reorder your favorites.
           </p>
         </div>
 
-        {/* Pill switch tabs: container bg #F2F2EC, padding 4px, rounded-full */}
+        {/* Pill switch tabs: wraps cleanly inside card on mobile, pill row on desktop */}
         <div
           role="tablist"
           aria-label="Order status filter"
           style={{
             backgroundColor: "#F2F2EC",
             padding: "4px",
-            borderRadius: "999px",
           }}
-          className="inline-flex items-center gap-1 self-start md:self-auto overflow-x-auto no-scrollbar"
+          className="grid grid-cols-2 sm:inline-flex items-center gap-1 w-full sm:w-auto max-w-full rounded-[14px] sm:rounded-full self-start md:self-auto"
         >
           {["All", "Ongoing", "Delivered", "Cancelled"].map((tabLabel) => {
             const isSelected = orderFilter === tabLabel;
@@ -192,11 +187,9 @@ export default function ProfileOrders() {
                   backgroundColor: isSelected ? "#101828" : "transparent",
                   color: isSelected ? "#FFFFFF" : "#475467",
                   borderRadius: "999px",
-                  padding: "6px 16px",
-                  fontSize: "13px",
                   fontWeight: isSelected ? 700 : 600,
                 }}
-                className={`transition-colors cursor-pointer whitespace-nowrap ${
+                className={`transition-colors cursor-pointer whitespace-nowrap px-2.5 py-1.5 md:px-4 md:py-1.5 text-[12px] md:text-[13px] text-center ${
                   isSelected ? "shadow-xs" : "hover:text-[#101828]"
                 } focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#F5B800]`}
               >
