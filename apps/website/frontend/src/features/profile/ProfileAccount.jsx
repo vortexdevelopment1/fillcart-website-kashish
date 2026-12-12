@@ -237,14 +237,14 @@ export default function ProfileAccount() {
                   marginBottom: "6px",
                 }}
               >
-                Email (Central Auth)
+                Email
               </label>
               <input
                 id="account-email"
                 type="email"
                 readOnly
                 placeholder="Not added"
-                title="Email is managed via your Central Auth account credentials"
+                title="Email is linked to your account"
                 value={profileForm.email || ""}
                 style={{
                   height: "48px",
@@ -273,14 +273,14 @@ export default function ProfileAccount() {
                   marginBottom: "6px",
                 }}
               >
-                Date of birth (Read-only)
+                Date of birth (Optional)
               </label>
               <input
                 id="account-dob"
                 type="text"
                 readOnly
                 placeholder="Not added"
-                title="Date of birth is not currently stored in customer backend profile"
+                title="Date of birth (Optional)"
                 value="Not added"
                 style={{
                   height: "48px",
