@@ -13,7 +13,7 @@ export default function LogoutConfirmModal({ isOpen, isLoggingOut, onCancel, onC
       style={{ fontFamily: "'Manrope', sans-serif" }}
     >
       <div className="bg-white rounded-[24px] w-full max-w-[calc(100vw-32px)] sm:max-w-[380px] p-6 shadow-[0_20px_60px_rgba(15,23,42,0.14)] relative text-center border border-[#ECEEF2]">
-        <div className="w-12 h-12 rounded-full bg-[#FFF8E1] border border-[#FEC201]/40 text-[#D49400] flex items-center justify-center mx-auto mb-3.5">
+        <div className="w-12 h-12 rounded-full bg-[#FEECEC] border border-[#FECDCA] text-[#B42318] flex items-center justify-center mx-auto mb-3.5">
           <LogOut size={21} />
         </div>
 
@@ -36,7 +36,7 @@ export default function LogoutConfirmModal({ isOpen, isLoggingOut, onCancel, onC
             type="button"
             onClick={onConfirm}
             disabled={isLoggingOut}
-            className="flex-1 h-11 rounded-full bg-[#FFD12E] hover:bg-[#FEC201] text-[#111925] text-[13px] font-extrabold shadow-xs transition-all cursor-pointer disabled:opacity-50"
+            className="flex-1 h-11 rounded-full bg-[#B42318] hover:bg-[#912018] text-white text-[13px] font-extrabold shadow-xs transition-all cursor-pointer disabled:opacity-50"
           >
             {isLoggingOut ? "Logging out..." : "Yes, Log Out"}
           </button>
