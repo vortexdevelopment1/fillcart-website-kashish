@@ -208,29 +208,25 @@ export default function ProfileAddresses() {
           border: "1px solid #ECECE6",
           borderRadius: "20px",
           boxShadow: "0 1px 2px rgba(16,24,40,.04)",
-          padding: "24px 28px",
         }}
-        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 md:gap-4 p-4 sm:p-5 md:px-[28px] md:py-[24px] w-full overflow-hidden"
       >
-        <div>
+        <div className="min-w-0">
           <h1
             style={{
-              fontSize: "30px",
               fontWeight: 800,
               color: "#101828",
-              lineHeight: "36px",
             }}
-            className="m-0"
+            className="m-0 text-[22px] leading-[28px] sm:text-[26px] sm:leading-[32px] md:text-[30px] md:leading-[36px]"
           >
             Addresses
           </h1>
           <p
             style={{
-              fontSize: "15px",
               color: "#667085",
               marginTop: "4px",
             }}
-            className="m-0"
+            className="m-0 text-[12.5px] leading-[18px] md:text-[15px] md:leading-[22px]"
           >
             Manage where your orders get delivered.
           </p>
@@ -240,17 +236,14 @@ export default function ProfileAddresses() {
           type="button"
           onClick={handleOpenAddAddress}
           style={{
-            height: "44px",
             borderRadius: "999px",
             backgroundColor: "#F5B800",
             color: "#101828",
-            fontSize: "14px",
             fontWeight: 700,
-            padding: "0 22px",
           }}
-          className="hover:brightness-105 transition-all shadow-xs cursor-pointer inline-flex items-center gap-1.5 self-start sm:self-auto"
+          className="h-[36px] md:h-[44px] px-4 md:px-[22px] text-[12px] md:text-[14px] w-full sm:w-auto justify-center hover:brightness-105 transition-all shadow-xs cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap"
         >
-          <Plus size={16} />
+          <Plus size={14} className="shrink-0" />
           <span>Add new address</span>
         </button>
       </div>
@@ -327,28 +320,25 @@ export default function ProfileAddresses() {
               border: "1px solid #ECECE6",
               borderRadius: "20px",
               boxShadow: "0 1px 2px rgba(16,24,40,.04)",
-              padding: "24px",
             }}
-            className="flex flex-col justify-between"
+            className="flex flex-col justify-between p-3.5 sm:p-5 md:p-6 overflow-hidden"
           >
             <div>
               {/* Label Row */}
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+              <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                   <span
                     style={{
                       backgroundColor: "#FFF4CC",
                       color: "#7A5A00",
-                      fontSize: "12px",
                       fontWeight: 700,
                       borderRadius: "999px",
-                      padding: "2px 10px",
                     }}
-                    className="uppercase"
+                    className="uppercase text-[10px] sm:text-[12px] px-2 py-0.5 sm:px-2.5"
                   >
                     {addr.label || "HOME"}
                   </span>
-                  <span style={{ fontSize: "14px", fontWeight: 700, color: "#101828" }}>
+                  <span className="text-[12.5px] sm:text-[14px] font-bold text-[#101828] truncate">
                     {addr.label || "Home"}
                   </span>
                 </div>
@@ -358,11 +348,10 @@ export default function ProfileAddresses() {
                     style={{
                       backgroundColor: "#E6F4EA",
                       color: "#16603A",
-                      fontSize: "12px",
                       fontWeight: 700,
                       borderRadius: "999px",
-                      padding: "2px 10px",
                     }}
+                    className="text-[10px] sm:text-[12px] px-2 py-0.5 sm:px-2.5 shrink-0"
                   >
                     Default
                   </span>
@@ -371,15 +360,13 @@ export default function ProfileAddresses() {
                     type="button"
                     onClick={() => handleSetDefault(addr.id)}
                     style={{
-                      fontSize: "12px",
                       fontWeight: 600,
                       color: "#101828",
                       border: "1px solid #D0D5DD",
                       borderRadius: "999px",
-                      padding: "2px 10px",
                       backgroundColor: "#FFFFFF",
                     }}
-                    className="hover:bg-slate-50 transition-colors cursor-pointer"
+                    className="text-[10px] sm:text-[12px] px-2 py-0.5 sm:px-2.5 shrink-0 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     Set as default
                   </button>
@@ -389,12 +376,10 @@ export default function ProfileAddresses() {
               {/* Recipient name */}
               <h3
                 style={{
-                  fontSize: "16px",
                   fontWeight: 800,
                   color: "#101828",
-                  marginTop: "14px",
                 }}
-                className="m-0"
+                className="m-0 mt-2.5 sm:mt-3.5 text-[14px] sm:text-[16px]"
               >
                 {addr.name || user?.fullName || user?.name || "Recipient"}
               </h3>
@@ -402,12 +387,9 @@ export default function ProfileAddresses() {
               {/* Address lines */}
               <p
                 style={{
-                  fontSize: "14px",
                   color: "#475467",
-                  lineHeight: "22px",
-                  marginTop: "6px",
                 }}
-                className="m-0"
+                className="m-0 mt-1 sm:mt-1.5 text-[12px] leading-[18px] sm:text-[14px] sm:leading-[22px] break-words"
               >
                 {addr.addressLine1 || addr.street || addr.address}
                 {addr.addressLine2 ? `, ${addr.addressLine2}` : ""}
@@ -419,11 +401,9 @@ export default function ProfileAddresses() {
               {(addr.phone || user?.phone) && (
                 <p
                   style={{
-                    fontSize: "13px",
                     color: "#667085",
-                    marginTop: "8px",
                   }}
-                  className="m-0"
+                  className="m-0 mt-1.5 sm:mt-2 text-[11.5px] sm:text-[13px]"
                 >
                   Phone: {addr.phone || user?.phone}
                 </p>
@@ -434,45 +414,37 @@ export default function ProfileAddresses() {
             <div
               style={{
                 borderTop: "1px solid #ECECE6",
-                paddingTop: "14px",
-                marginTop: "16px",
               }}
-              className="flex items-center justify-end gap-2"
+              className="pt-3 sm:pt-3.5 mt-3 sm:mt-4 flex items-center justify-end gap-2"
             >
               <button
                 type="button"
                 onClick={() => handleOpenEditAddress(addr)}
                 style={{
-                  height: "38px",
                   borderRadius: "999px",
                   border: "1px solid #D0D5DD",
                   backgroundColor: "#FFFFFF",
                   color: "#101828",
-                  fontSize: "13px",
                   fontWeight: 600,
-                  padding: "0 16px",
                 }}
-                className="hover:bg-slate-50 transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                className="h-[32px] sm:h-[38px] px-3 sm:px-4 text-[11.5px] sm:text-[13px] flex-1 sm:flex-initial justify-center hover:bg-slate-50 transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
               >
-                <Edit3 size={14} />
+                <Edit3 size={13} className="shrink-0" />
                 <span>Edit</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleDeleteAddress(addr.id)}
                 style={{
-                  height: "38px",
                   borderRadius: "999px",
                   border: "1px solid #F4C7C3",
                   backgroundColor: "#FFFFFF",
                   color: "#B42318",
-                  fontSize: "13px",
                   fontWeight: 600,
-                  padding: "0 16px",
                 }}
-                className="hover:bg-rose-50 transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                className="h-[32px] sm:h-[38px] px-3 sm:px-4 text-[11.5px] sm:text-[13px] flex-1 sm:flex-initial justify-center hover:bg-rose-50 transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
               >
-                <Trash2 size={14} />
+                <Trash2 size={13} className="shrink-0" />
                 <span>Delete</span>
               </button>
             </div>
