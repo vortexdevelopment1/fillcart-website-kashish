@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CheckCircle2, Eye, EyeOff } from "lucide-react";
 import authClient from "../../services/authClient.js";
+import customerService from "../../services/customerService.js";
 import AuthSplitLayout from "./AuthSplitLayout.jsx";
 import GoogleAuthButton from "./GoogleAuthButton.jsx";
 
@@ -112,6 +113,30 @@ export default function CustomerRegistrationPage() {
         phone: formattedPhone,
         accountType: "CUSTOMER",
       });
+
+      const rawAddress = form.address.trim();
+      const addressParts = rawAddress.split(",").map((p) => p.trim()).filter(Boolean);
+      const inferredCity =
+        addressParts.length > 1
+          ? addressParts[addressParts.length - 1]
+          : rawAddress;
+
+      if (inferredCity.length >= 2) {
+        try {
+          await customerService.createAddress({
+            label: "Home",
+            fullName: form.name.trim(),
+            phone: formattedPhone,
+            line1: rawAddress,
+            city: inferredCity,
+            state: "Madhya Pradesh",
+            pincode: form.pincode.trim(),
+            isDefault: true,
+          });
+        } catch {
+          // Non-fatal: account is already created; user can update address later
+        }
+      }
 
       setSuccess("Account registered successfully! Redirecting to login...");
       setTimeout(() => {
