@@ -11,6 +11,7 @@ import {
   ChevronRight,
   ChevronLeft,
   RotateCcw,
+  Settings,
   Headphones,
   Loader2,
 } from "lucide-react";
@@ -100,6 +101,13 @@ export default function ProfileLayout({
       desc: "Upload and manage your prescriptions",
       path: "/profile/prescriptions",
       icon: FileText,
+    },
+    {
+      id: "preferences",
+      label: "My Preferences",
+      desc: "Notifications, account & more",
+      path: "/profile/account",
+      icon: Settings,
     },
   ];
 
