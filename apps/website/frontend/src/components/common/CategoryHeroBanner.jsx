@@ -45,8 +45,8 @@ export default function CategoryHeroBanner({
           : ""
       } ${className}`}
     >
-      {/* Left Content Column (flex 1, min-w-0, vertically centered, desktop max-w-[560px]) */}
-      <div className="relative z-10 flex flex-col justify-center items-start flex-1 min-w-0 p-0 lg:pl-[48px] lg:py-10 lg:pr-8 lg:max-w-[560px] lg:w-auto lg:shrink-0">
+      {/* Left Content Column (vertically centered, constrained width on mobile so it clears the full-height image) */}
+      <div className="relative z-10 flex flex-col justify-center items-start flex-1 min-w-0 max-w-[54%] sm:max-w-[52%] p-0 lg:pl-[48px] lg:py-10 lg:pr-8 lg:max-w-[560px] lg:w-auto lg:shrink-0">
         {/* TITLE BLOCK */}
         <div className="flex flex-col text-left">
           {/* Line 1 */}
@@ -154,23 +154,19 @@ export default function CategoryHeroBanner({
         )}
       </div>
 
-      {/* Right Side Hero Image Block: Contain, aspect 1.4, vertically centered (50% phones, 46% tablets, absolute desktop) */}
-      <div
-        className="relative z-0 flex-none self-center shrink-0 w-[50%] md:w-[46%] m-0 p-0 pr-0 h-auto aspect-[7/5] lg:aspect-auto lg:w-auto lg:max-w-[582px] lg:h-full lg:absolute lg:right-0 lg:top-0 lg:bottom-0 overflow-hidden pointer-events-none select-none flex items-center justify-end"
-      >
-        <img
-          src={imageSrc}
-          alt={hero.title || "Category banner"}
-          loading="eager"
-          decoding="async"
-          onError={(e) => {
-            if (!e.target.src.endsWith("https://res.cloudinary.com/l44x18ko/image/upload/v1795688029/fillcart/banners/category-hero.svg")) {
-              e.target.src = "https://res.cloudinary.com/l44x18ko/image/upload/v1795688029/fillcart/banners/category-hero.svg";
-            }
-          }}
-          className="block w-full h-full object-contain object-right pointer-events-none select-none"
-        />
-      </div>
+      {/* Right Side Hero Image Block: full-height right-anchored matching home green PromoBanner */}
+      <img
+        src={imageSrc}
+        alt={hero.title || "Category banner"}
+        loading="eager"
+        decoding="async"
+        onError={(e) => {
+          if (!e.target.src.endsWith("https://res.cloudinary.com/l44x18ko/image/upload/v1795688029/fillcart/banners/category-hero.svg")) {
+            e.target.src = "https://res.cloudinary.com/l44x18ko/image/upload/v1795688029/fillcart/banners/category-hero.svg";
+          }
+        }}
+        className="absolute right-0 top-0 bottom-0 h-full w-auto max-w-[50%] sm:max-w-[54%] lg:max-w-[582px] object-contain object-right pointer-events-none select-none z-0"
+      />
     </section>
   );
 }
