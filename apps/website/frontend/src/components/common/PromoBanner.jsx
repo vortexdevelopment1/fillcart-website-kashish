@@ -78,20 +78,19 @@ export default function PromoBanner({
       ref={containerRef}
       style={{
         background,
-        borderRadius: "32px",
         overflow: "hidden",
         position: "relative",
         width: "100%",
         height: "100%",
         boxSizing: "border-box",
       }}
-      className="w-full h-full select-none"
+      className="w-full h-full select-none rounded-[16px] sm:rounded-[24px] lg:rounded-[32px]"
     >
       {isMobile ? (
-        /* Mobile Layout (< 768px): proportionate text, padding and button scaled so nothing is cut off */
-        <div className="relative w-full h-full p-3 sm:p-6 flex flex-col justify-center items-start overflow-hidden">
+        /* Mobile Layout (< 768px): matched to Figma proportions with balanced top/bottom padding & full-height image */
+        <div className="relative w-full h-full px-4 py-3 min-[375px]:px-5 min-[375px]:py-3.5 sm:px-7 sm:py-5 flex flex-col justify-center items-start overflow-hidden">
           {/* Text Group */}
-          <div className="relative z-10 flex flex-col items-start max-w-[72%] sm:max-w-[65%]">
+          <div className="relative z-10 flex flex-col items-start max-w-[56%] sm:max-w-[52%]">
             {/* Title */}
             <h2
               style={{
@@ -100,10 +99,10 @@ export default function PromoBanner({
                 fontWeight: TITLE_FONT_WEIGHT,
                 color: "#111827",
               }}
-              className="text-[12px] min-[360px]:text-[14px] sm:text-[22px] leading-[15px] min-[360px]:leading-[18px] sm:leading-[26px] tracking-[-0.3px]"
+              className="text-[13px] min-[375px]:text-[15px] min-[430px]:text-[16px] sm:text-[22px] leading-[1.18] tracking-[-0.3px]"
             >
-              <span className="block">Groceries for</span>
-              <span className="block">Your Daily Needs</span>
+              <span className="block whitespace-nowrap">Groceries for</span>
+              <span className="block whitespace-nowrap">Your Daily Needs</span>
             </h2>
 
             {/* Subtitle */}
@@ -114,9 +113,9 @@ export default function PromoBanner({
                 fontWeight: 600,
                 color: "#374151",
               }}
-              className="mt-1 sm:mt-2 text-[9px] min-[360px]:text-[10px] sm:text-[13px] leading-[12px] min-[360px]:leading-[14px] sm:leading-[18px] line-clamp-2"
+              className="mt-1 sm:mt-2 text-[8.5px] min-[375px]:text-[9.5px] min-[430px]:text-[10.5px] sm:text-[13px] leading-[1.3] line-clamp-2 max-w-[190px] sm:max-w-[260px]"
             >
-              Fresh fruits, vegetables, dairy, snacks &amp; staples.
+              Fresh fruits &amp; vegetables, dairy, snacks, staples and more — all at great prices.
             </p>
 
             {/* Shop Now Button */}
@@ -128,20 +127,20 @@ export default function PromoBanner({
                 fontFamily: "'Inter', sans-serif",
                 boxShadow: "0px 1px 2px 0px rgba(0, 0, 0, 0.05)",
               }}
-              className="mt-1.5 min-[360px]:mt-2 sm:mt-4 min-w-[88px] min-[360px]:min-w-[100px] sm:min-w-[144px] h-[28px] min-[360px]:h-[32px] sm:h-[44px] px-4 sm:px-6 rounded-full bg-[#FBBF24] hover:bg-[#F5B800] text-[#0F172A] font-extrabold text-[10px] min-[360px]:text-[12px] sm:text-[15px] inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-all shadow-xs active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]"
+              className="mt-2 sm:mt-4 h-[26px] min-[375px]:h-[28px] sm:h-[40px] px-3.5 min-[375px]:px-4 sm:px-6 rounded-full bg-[#FBBF24] hover:bg-[#F5B800] text-[#0F172A] font-extrabold text-[9.5px] min-[375px]:text-[10.5px] sm:text-[14px] inline-flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]"
             >
               <span>{ctaLabel}</span>
-              <ArrowRight className="w-2.5 h-2.5 min-[360px]:w-3 min-[360px]:h-3 sm:w-4 sm:h-4 text-[#0F172A] shrink-0" strokeWidth={2.75} />
+              <ArrowRight className="w-2.5 h-2.5 min-[375px]:w-3 min-[375px]:h-3 sm:w-4 sm:h-4 text-[#0F172A] shrink-0" strokeWidth={2.75} />
             </Link>
           </div>
 
-          {/* Background Illustration on Mobile (right-anchored, scaled) */}
+          {/* Right Illustration on Mobile (full height, right-anchored matching Figma) */}
           {image && (
             <img
               src={image}
               alt=""
               aria-hidden="true"
-              className="absolute right-1 sm:right-3 bottom-1 sm:bottom-2 h-auto max-h-[85%] max-w-[32%] sm:max-w-[40%] object-contain object-right-bottom pointer-events-none select-none z-0 opacity-80 sm:opacity-90"
+              className="absolute right-0 top-0 bottom-0 h-full w-auto max-w-[50%] sm:max-w-[54%] object-contain object-right pointer-events-none select-none z-0"
             />
           )}
         </div>
