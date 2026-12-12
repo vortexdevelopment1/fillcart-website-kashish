@@ -115,7 +115,7 @@ export const relatedProducts = [
     oldPrice: 520,
     discount: "14% OFF",
     discountPercent: 14,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688056/fillcart/products/fresh-bath-essentials.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797061709/fillcart/products/fresh-bath-essentials.jpg",
   },
   {
     id: "rel-5",
@@ -692,7 +692,7 @@ export const productOverrides = {
     unit: "Set of 4",
     price: 449,
     oldPrice: 520,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688056/fillcart/products/fresh-bath-essentials.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797061709/fillcart/products/fresh-bath-essentials.jpg",
     rating: 4.8,
     reviewsCount: "1.2K",
     boughtThisWeek: "3.5K+ bought this week", // TEMP DEFAULT

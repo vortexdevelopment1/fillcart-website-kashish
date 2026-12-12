@@ -298,7 +298,7 @@ export const dailyCare = [
     inStock: true,
     optionsCount: 1,
     brand: "Local",
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688056/fillcart/products/fresh-bath-essentials.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797061709/fillcart/products/fresh-bath-essentials.jpg",
     categoryKey: "daily-care",
     section: "daily-care",
   },
