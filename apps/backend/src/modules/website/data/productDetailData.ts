@@ -93,7 +93,7 @@ export const relatedProducts = [
     oldPrice: 260,
     discount: "16% OFF",
     discountPercent: 16,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688054/fillcart/products/daily-face-cleanser.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064275/fillcart/products/daily-face-cleanser.jpg",
   },
   {
     id: "rel-3",
@@ -126,7 +126,7 @@ export const relatedProducts = [
     oldPrice: 410,
     discount: "15% OFF",
     discountPercent: 15,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688055/fillcart/products/everyday-skin-duo.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064277/fillcart/products/everyday-skin-duo.jpg",
   },
   {
     id: "rel-6",
@@ -137,7 +137,7 @@ export const relatedProducts = [
     oldPrice: 599,
     discount: "17% OFF",
     discountPercent: 17,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688066/fillcart/products/personal-care-kit.svg",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064278/fillcart/products/personal-care-kit.jpg",
   },
 ];
 
@@ -638,7 +638,7 @@ export const productOverrides = {
     unit: "100 ml",
     price: 219,
     oldPrice: 260,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688054/fillcart/products/daily-face-cleanser.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064275/fillcart/products/daily-face-cleanser.jpg",
     rating: 4.7,
     reviewsCount: "2.1K",
     boughtThisWeek: "6K+ bought this week", // TEMP DEFAULT
@@ -719,7 +719,7 @@ export const productOverrides = {
     unit: "2 pcs",
     price: 349,
     oldPrice: 410,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688055/fillcart/products/everyday-skin-duo.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064277/fillcart/products/everyday-skin-duo.jpg",
     rating: 4.7,
     reviewsCount: "1.4K",
     boughtThisWeek: "4K+ bought this week", // TEMP DEFAULT
@@ -746,7 +746,7 @@ export const productOverrides = {
     unit: "5 pcs",
     price: 499,
     oldPrice: 599,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688066/fillcart/products/personal-care-kit.svg",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064278/fillcart/products/personal-care-kit.jpg",
     rating: 4.9,
     reviewsCount: "820",
     boughtThisWeek: "2K+ bought this week", // TEMP DEFAULT
@@ -774,7 +774,7 @@ export const productOverrides = {
     unit: "500 g",
     price: 145,
     oldPrice: 175,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688052/fillcart/products/classic-french-fries.svg",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064279/fillcart/products/classic-french-fries.jpg",
     rating: 4.8,
     reviewsCount: "3.1K",
     boughtThisWeek: "10K+ bought this week", // TEMP DEFAULT
@@ -801,7 +801,7 @@ export const productOverrides = {
     unit: "500 g",
     price: 119,
     oldPrice: 140,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688058/fillcart/products/garden-green-peas.svg",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064280/fillcart/products/garden-green-peas.jpg",
     rating: 4.7,
     reviewsCount: "2.5K",
     boughtThisWeek: "8K+ bought this week", // TEMP DEFAULT
@@ -828,7 +828,7 @@ export const productOverrides = {
     unit: "500 g",
     price: 135,
     oldPrice: 160,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688064/fillcart/products/mixed-vegetables.svg",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064282/fillcart/products/mixed-vegetables.jpg",
     rating: 4.6,
     reviewsCount: "1.8K",
     boughtThisWeek: "5K+ bought this week", // TEMP DEFAULT
@@ -855,7 +855,7 @@ export const productOverrides = {
     unit: "300 g",
     price: 229,
     oldPrice: 275,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688063/fillcart/products/margherita-pizza.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064283/fillcart/products/margherita-pizza.jpg",
     rating: 4.9,
     reviewsCount: "4.2K",
     boughtThisWeek: "12K+ bought this week", // TEMP DEFAULT
@@ -882,7 +882,7 @@ export const productOverrides = {
     unit: "4 pcs",
     price: 199,
     oldPrice: 235,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688073/fillcart/products/vanilla-sprinkle-cone.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064284/fillcart/products/vanilla-sprinkle-cone.jpg",
     rating: 4.8,
     reviewsCount: "2.9K",
     boughtThisWeek: "7K+ bought this week", // TEMP DEFAULT
@@ -909,7 +909,7 @@ export const productOverrides = {
     unit: "350 g",
     price: 189,
     oldPrice: 225,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688069/fillcart/products/ready-meal-bowl.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064285/fillcart/products/ready-meal-bowl.jpg",
     rating: 4.5,
     reviewsCount: "1.1K",
     boughtThisWeek: "3K+ bought this week", // TEMP DEFAULT

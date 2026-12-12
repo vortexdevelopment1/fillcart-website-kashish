@@ -31,7 +31,7 @@ export const DAILY_CARE_PRODUCTS = [
     unit: "100 ml",
     price: 219,
     oldPrice: 260,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688054/fillcart/products/daily-face-cleanser.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064275/fillcart/products/daily-face-cleanser.jpg",
     categoryKey: "daily",
   },
   {
@@ -61,7 +61,7 @@ export const DAILY_CARE_PRODUCTS = [
     unit: "2 pcs",
     price: 349,
     oldPrice: 410,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688055/fillcart/products/everyday-skin-duo.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064277/fillcart/products/everyday-skin-duo.jpg",
     categoryKey: "daily",
   },
   {
@@ -71,7 +71,7 @@ export const DAILY_CARE_PRODUCTS = [
     unit: "5 pcs",
     price: 499,
     oldPrice: 599,
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688066/fillcart/products/personal-care-kit.svg",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064278/fillcart/products/personal-care-kit.jpg",
     categoryKey: "daily",
   },
 ];

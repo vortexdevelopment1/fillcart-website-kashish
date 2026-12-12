@@ -19,7 +19,7 @@ export const CHILL_FROZEN_PRODUCTS = [
     price: 145,
     oldPrice: 175,
     badge: "15% OFF",
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688052/fillcart/products/classic-french-fries.svg",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064279/fillcart/products/classic-french-fries.jpg",
     categoryKey: "frozen",
   },
   {
@@ -30,7 +30,7 @@ export const CHILL_FROZEN_PRODUCTS = [
     price: 119,
     oldPrice: 140,
     badge: "15% OFF",
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688058/fillcart/products/garden-green-peas.svg",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064280/fillcart/products/garden-green-peas.jpg",
     categoryKey: "frozen",
   },
   {
@@ -41,7 +41,7 @@ export const CHILL_FROZEN_PRODUCTS = [
     price: 135,
     oldPrice: 160,
     badge: "16% OFF",
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688064/fillcart/products/mixed-vegetables.svg",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064282/fillcart/products/mixed-vegetables.jpg",
     categoryKey: "frozen",
   },
   {
@@ -52,7 +52,7 @@ export const CHILL_FROZEN_PRODUCTS = [
     price: 229,
     oldPrice: 275,
     badge: "17% OFF",
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688063/fillcart/products/margherita-pizza.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064283/fillcart/products/margherita-pizza.jpg",
     categoryKey: "frozen",
   },
   {
@@ -63,7 +63,7 @@ export const CHILL_FROZEN_PRODUCTS = [
     price: 199,
     oldPrice: 235,
     badge: "15% OFF",
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688073/fillcart/products/vanilla-sprinkle-cone.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064284/fillcart/products/vanilla-sprinkle-cone.jpg",
     categoryKey: "frozen",
   },
   {
@@ -74,7 +74,7 @@ export const CHILL_FROZEN_PRODUCTS = [
     price: 189,
     oldPrice: 225,
     badge: "16% OFF",
-    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1795688069/fillcart/products/ready-meal-bowl.png",
+    image: "https://res.cloudinary.com/l44x18ko/image/upload/v1797064285/fillcart/products/ready-meal-bowl.jpg",
     categoryKey: "frozen",
   },
 ];
