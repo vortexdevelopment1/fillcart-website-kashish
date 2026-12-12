@@ -230,15 +230,6 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/contact"
-                  className="font-normal text-[12px] leading-[16px] transition-colors duration-150 hover:text-white focus:outline-hidden focus-visible:ring-1 focus-visible:ring-white rounded-xs"
-                  style={{ color: "var(--footer-text, #828C9C)" }}
-                >
-                  Contact us
-                </Link>
-              </li>
-              <li>
-                <Link
                   to="/stores"
                   className="font-normal text-[12px] leading-[16px] transition-colors duration-150 hover:text-white focus:outline-hidden focus-visible:ring-1 focus-visible:ring-white rounded-xs"
                   style={{ color: "var(--footer-text, #828C9C)" }}
@@ -262,15 +253,6 @@ export default function Footer() {
                   style={{ color: "var(--footer-text, #828C9C)" }}
                 >
                   Terms & conditions
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/privacy"
-                  className="font-normal text-[12px] leading-[16px] transition-colors duration-150 hover:text-white focus:outline-hidden focus-visible:ring-1 focus-visible:ring-white rounded-xs"
-                  style={{ color: "var(--footer-text, #828C9C)" }}
-                >
-                  Privacy policy
                 </Link>
               </li>
               <li>
@@ -387,18 +369,8 @@ export default function Footer() {
             © {currentYear} FillCarts. All rights reserved.
           </div>
 
-          {/* Right Legal Links (22px gap) */}
+          {/* Right Legal Links */}
           <div className="flex items-center gap-[22px]">
-            <Link
-              to="/privacy"
-              className="text-[10px] leading-[15px] transition-colors duration-150 hover:text-[#D8DDE5] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-white rounded-xs"
-              style={{
-                color: "var(--footer-copyright, #788596)",
-                fontFamily: "var(--font-sans, 'Manrope', sans-serif)",
-              }}
-            >
-              Privacy policy
-            </Link>
             <Link
               to="/terms"
               className="text-[10px] leading-[15px] transition-colors duration-150 hover:text-[#D8DDE5] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-white rounded-xs"
