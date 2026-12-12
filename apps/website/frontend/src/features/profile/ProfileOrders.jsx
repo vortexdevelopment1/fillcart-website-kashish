@@ -340,7 +340,7 @@ export default function ProfileOrders() {
 
             return (
               <React.Fragment key={order.id || order.orderId}>
-                {/* MOBILE-ONLY BLINKIT-STYLE COMPACT ORDER ROW (< 860px): tap card to open full order details */}
+                {/* MOBILE-ONLY SINGLE-ROW ORDER CARD (< 860px): thumbnail + product name + status/total/date + arrow */}
                 <button
                   type="button"
                   onClick={() => handleOpenDetails(order)}
@@ -350,78 +350,71 @@ export default function ProfileOrders() {
                     borderRadius: "16px",
                     boxShadow: "0 1px 2px rgba(16,24,40,.04)",
                   }}
-                  className="min-[860px]:hidden w-full text-left p-3.5 flex flex-col gap-3 hover:bg-[#FAFBF9] transition-colors cursor-pointer"
+                  className="min-[860px]:hidden w-full text-left px-3.5 py-3 flex items-center justify-between gap-3 hover:bg-[#FAFBF9] transition-colors cursor-pointer"
                 >
-                  <div className="flex items-center justify-between gap-3 w-full">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className={`w-10 h-10 rounded-[11px] flex items-center justify-center shrink-0 ${
-                          isDelivered
-                            ? "bg-[#E6F4EA] text-[#087B1C]"
-                            : isCancelled
-                            ? "bg-[#FEECEC] text-[#B42318]"
-                            : "bg-[#FFF4CC] text-[#936D00]"
-                        }`}
-                      >
-                        {isDelivered ? (
-                          <Check size={20} strokeWidth={2.5} />
-                        ) : isCancelled ? (
-                          <X size={19} strokeWidth={2.5} />
-                        ) : (
-                          <Clock size={18} strokeWidth={2.2} />
-                        )}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-[14.5px] leading-[19px] font-extrabold text-[#101828] truncate">
-                          {statusInfo.label} · #{order.orderNumber || order.orderId || order.id}
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                    {/* Product Thumbnail */}
+                    {(() => {
+                      const firstItem = order.items?.[0];
+                      const firstName = firstItem?.name || firstItem?.nameSnapshot || "Order item";
+                      const firstImg = normalizeProductImageUrl(
+                        firstItem?.image || firstItem?.imageSnapshot || firstItem?.primaryImageUrl || ""
+                      );
+                      const imgKey = `mob-${order.id || order.orderId}-0`;
+                      const hasValidImage = Boolean(firstImg) && !brokenImages[imgKey];
+                      return (
+                        <div className="w-12 h-12 rounded-[12px] border border-[#ECECE6] bg-[#F7F6F1] p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
+                          {hasValidImage ? (
+                            <img
+                              src={firstImg}
+                              alt={firstName}
+                              className="w-full h-full object-cover rounded-[10px]"
+                              onError={() =>
+                                setBrokenImages((prev) => ({ ...prev, [imgKey]: true }))
+                              }
+                            />
+                          ) : (
+                            <span className="text-[11px] font-bold text-[#667085]">
+                              {firstName.slice(0, 2).toUpperCase() || "FC"}
+                            </span>
+                          )}
                         </div>
-                        <div className="text-[12px] leading-[16px] text-[#667085] font-medium mt-0.5 truncate">
-                          ₹{order.total} • {formattedDate}
-                        </div>
-                      </div>
-                    </div>
-                    <ArrowRight size={17} className="shrink-0 text-[#475467]" />
-                  </div>
+                      );
+                    })()}
 
-                  {/* Product Thumbnails Strip */}
-                  {order.items && order.items.length > 0 && (
-                    <div className="flex items-center gap-2 overflow-x-auto no-scrollbar w-full">
-                      {order.items.slice(0, 5).map((item, idx) => {
-                        const itemName = item.name || item.nameSnapshot || "Item";
-                        const itemImage = normalizeProductImageUrl(
-                          item.image || item.imageSnapshot || item.primaryImageUrl || ""
-                        );
-                        const imgKey = `mob-${order.id || order.orderId}-${item.id || idx}`;
-                        const hasValidImage = Boolean(itemImage) && !brokenImages[imgKey];
-                        return (
-                          <div
-                            key={item.id || idx}
-                            className="w-14 h-14 rounded-[12px] border border-[#ECECE6] bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden"
-                          >
-                            {hasValidImage ? (
-                              <img
-                                src={itemImage}
-                                alt={itemName}
-                                className="w-full h-full object-contain rounded-[8px]"
-                                onError={() =>
-                                  setBrokenImages((prev) => ({ ...prev, [imgKey]: true }))
-                                }
-                              />
-                            ) : (
-                              <span className="text-[11px] font-bold text-[#667085]">
-                                {itemName.slice(0, 2).toUpperCase() || "FC"}
-                              </span>
-                            )}
-                          </div>
-                        );
-                      })}
-                      {order.items.length > 5 && (
-                        <div className="w-14 h-14 rounded-[12px] border border-[#ECECE6] bg-[#F2F2EC] text-[#475467] text-[12px] font-bold flex items-center justify-center shrink-0">
-                          +{order.items.length - 5}
-                        </div>
-                      )}
+                    {/* Product Name + Status / Total / Date */}
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[14px] leading-[19px] font-extrabold text-[#101828] truncate">
+                        {(() => {
+                          const itemsList = Array.isArray(order.items) ? order.items : [];
+                          const firstName =
+                            itemsList[0]?.name || itemsList[0]?.nameSnapshot || "";
+                          if (itemsList.length > 1 && firstName) {
+                            return `${firstName} + ${itemsList.length - 1} more`;
+                          }
+                          return firstName || order.itemSummary || "Order item";
+                        })()}
+                      </div>
+                      <div className="text-[12px] leading-[16px] text-[#667085] font-medium mt-0.5 flex items-center gap-1.5 truncate">
+                        <span
+                          className={`font-bold ${
+                            isDelivered
+                              ? "text-[#087B1C]"
+                              : isCancelled
+                              ? "text-[#B42318]"
+                              : "text-[#936D00]"
+                          }`}
+                        >
+                          {statusInfo.label}
+                        </span>
+                        <span>•</span>
+                        <span>₹{order.total}</span>
+                        <span>•</span>
+                        <span className="truncate">{formattedDate}</span>
+                      </div>
                     </div>
-                  )}
+                  </div>
+                  <ArrowRight size={17} className="shrink-0 text-[#475467]" />
                 </button>
 
                 {/* DESKTOP/TABLET ORDER CARD (>= 860px): unchanged */}
